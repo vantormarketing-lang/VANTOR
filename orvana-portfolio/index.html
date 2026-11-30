@@ -68,6 +68,58 @@ body:after{background:radial-gradient(ellipse at center,rgba(0,0,0,.03),rgba(0,0
 .eyebrow{display:none!important}
 @media(max-width:600px){.bar{height:64px;padding:0 5vw!important}.bar nav{gap:14px!important}.brand{font-size:16px!important}.pill{font-size:10px!important;padding:8px 12px!important}.hero{padding-left:5vw!important;padding-right:5vw!important}.hero h1{font-size:18vw!important}.tag{font-size:11px!important;letter-spacing:.16em!important}.hero-rule{width:90%;margin:24px auto 16px}.hero-copy{font-size:12px!important}.hero-cta{margin-top:25px;padding:9px 16px}}
 
+
+/* ORVANA — approved light steel-blue glass design */
+:root{--bg:#c6d1de;--fg:#101820;--muted:#53606d;--wine:#53697d;--glass:rgba(244,248,253,.2);--line:rgba(28,42,58,.18)}
+html,body{background:#c6d1de!important;color:#111a23!important}
+body{font-family:Lato,sans-serif!important}
+.smoke{background:linear-gradient(135deg,#c9d5e2 0%,#a9b9cb 48%,#c4d0df 100%)!important;filter:none!important;opacity:1!important}
+.smoke:before,.smoke:after{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 12% 20%,rgba(255,255,255,.52),transparent 38%),radial-gradient(ellipse at 85% 85%,rgba(255,255,255,.3),transparent 35%),radial-gradient(ellipse at 70% 12%,rgba(106,128,151,.23),transparent 34%)!important;filter:blur(65px)!important;animation:steelGlassFloat 32s ease-in-out infinite alternate!important}
+.smoke:after{inset:-12%;background:radial-gradient(ellipse at 82% 28%,rgba(233,242,251,.78),transparent 34%),radial-gradient(ellipse at 5% 80%,rgba(96,120,147,.38),transparent 40%),radial-gradient(ellipse at 40% 65%,rgba(255,255,255,.22),transparent 38%)!important;filter:blur(78px)!important;animation:steelGlassFloat2 38s ease-in-out infinite alternate!important}
+@keyframes steelGlassFloat{from{transform:translate(-2%,0) scale(1)}to{transform:translate(2%,1%) scale(1.06)}}
+@keyframes steelGlassFloat2{from{transform:translate(1%,1%) scale(1.02)}to{transform:translate(-2%,-1%) scale(1.08)}}
+body:after{background:linear-gradient(135deg,rgba(255,255,255,.07),transparent 55%,rgba(67,85,106,.06))!important}
+.bar{background:rgba(208,220,233,.28)!important;border-bottom:1px solid rgba(29,44,59,.08)!important;backdrop-filter:blur(24px)!important}
+.brand{font:400 17px 'Playfair Display',serif!important;letter-spacing:0!important;color:#17212b!important}
+.brand sup{color:#53606d!important}
+.bar nav{font:400 11px Lato,sans-serif!important;color:#17212b!important;gap:28px!important}
+.bar nav a{color:#17212b!important}.bar nav a:hover{color:#526d89!important}
+.pill{border:1px solid rgba(27,42,57,.45)!important;color:#17212b!important;background:rgba(240,246,251,.2)!important;backdrop-filter:blur(18px)!important;box-shadow:0 5px 16px rgba(42,57,74,.08)!important}
+.pill:hover{background:rgba(245,250,255,.36)!important}
+.hero{align-items:center!important;text-align:center!important;justify-content:center!important;padding:100px 6vw 60px!important}
+.hero h1{font:400 clamp(64px,12vw,118px)/1 'Playfair Display',serif!important;letter-spacing:.005em!important;margin:0 0 12px!important;background:linear-gradient(180deg,#111820,#243647)!important;color:transparent!important;background-clip:text!important}
+.tag{font:400 12px Lato,sans-serif!important;letter-spacing:.22em!important;color:#17212b!important;margin:0!important}
+.tag b{color:#526b82!important;margin:0 7px!important}
+.hero-rule{width:min(84%,900px);height:1px;background:linear-gradient(90deg,transparent,rgba(35,53,70,.18),rgba(35,53,70,.35),rgba(35,53,70,.18),transparent);margin:26px auto 18px;position:relative}
+.hero-rule span{position:absolute;left:50%;top:-2px;width:4px;height:4px;border-radius:50%;background:#4d6379;box-shadow:0 0 8px rgba(70,94,119,.25);transform:translateX(-50%)}
+.hero-copy{font:400 13px/1.55 Lato,sans-serif!important;color:#253444!important;margin:0!important}
+.hero-cta{display:inline-flex;align-items:center;gap:18px;border:1px solid rgba(30,47,64,.5)!important;border-radius:26px;padding:9px 17px;color:#17212b!important;font:400 11px Lato,sans-serif!important;background:rgba(241,247,252,.24)!important;backdrop-filter:blur(20px)!important;box-shadow:0 5px 16px rgba(42,57,74,.08)!important;margin-top:27px!important;transition:.3s}
+.hero-cta:hover{background:rgba(248,252,255,.45)!important;border-color:rgba(30,47,64,.7)!important;transform:translateY(-2px)}
+.hero-cta span{color:#30475c!important}
+.hero-scroll{color:#1b2b3a!important;opacity:.85!important}
+.hero-bottom,.eyebrow{display:none!important}
+section.content{border-top-color:rgba(28,42,58,.13)!important}
+.label{color:#516273!important}
+h2{font-family:'Playfair Display',serif!important;color:#15202a!important;font-weight:400!important}
+h2 span{color:#52677c!important}
+.copy,.workhead p,.contact p{color:#3d4d5c!important}
+.signature,.number,.arrow,.projecttop,.meta span,.caption,.status,.bottom,footer{color:#526273!important}
+.glass{border:1px solid rgba(34,50,66,.15)!important;background:rgba(239,246,252,.25)!important;backdrop-filter:blur(24px)!important;box-shadow:0 15px 35px rgba(46,61,78,.08)!important}
+.service:hover,.project:hover{background:rgba(246,250,254,.45)!important;border-color:rgba(83,107,130,.28)!important;transform:translateY(-3px)!important}
+.service h3,.meta h3{font-family:'Playfair Display',serif!important;color:#18232d!important}
+.service p,.media p{color:#425363!important}
+.clinic{background:radial-gradient(circle at 70% 35%,#d8e0e8,#bfcbd8 50%,#aab9ca)!important}
+.restaurant{background:radial-gradient(circle at 45% 35%,#d6dee7,#bdc9d7 60%,#aab9ca)!important}
+.academy{background:radial-gradient(circle at 50% 35%,#d4e0e4,#becdd8 60%,#aab9c8)!important}
+.visual-title{font-family:'Playfair Display',serif!important;color:#263645!important}
+.visual-title small{color:#526273!important}
+.play{border-color:rgba(30,47,64,.35)!important;color:#30475c!important}
+.media h2{color:#17212b!important}
+.contactlink{border-bottom-color:rgba(30,47,64,.38)!important;color:#223243!important}
+.bottom,footer{border-top-color:rgba(28,42,58,.13)!important}
+@media(max-width:600px){.bar{height:64px;padding:0 5vw!important}.bar nav{display:none!important}.hero h1{font-size:18vw!important}.tag{font-size:11px!important;letter-spacing:.15em!important}.hero-rule{width:90%;margin:24px auto 16px}.hero-copy{font-size:12px!important}.hero-cta{margin-top:24px!important;padding:9px 16px!important}}
+@media(prefers-reduced-motion:reduce){.smoke:before,.smoke:after{animation:none!important}}
+
 </style>
 </head>
 <body><div class="smoke" aria-hidden="true"></div>
