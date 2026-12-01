@@ -292,8 +292,7 @@ h1 .heading-char,h2 .heading-char,h3 .heading-char,.visual-title .heading-char{b
 .hero-tag{transform:translateY(-100px)!important}
 @media(max-width:700px){.hero h1,.hero-tag{transform:translateY(-76px)!important}}
 
-/* ORVANA title only — Black Diamond seamless charcoal-to-silver gradient; restore other headings */
-.heading-char{color:transparent!important;background:none!important}
+/* ORVANA title only — Black Diamond seamless charcoal-to-silver gradient; preserve visible split-letter spans */
 h1{
  font-family:'Playfair Display',serif!important;
  font-weight:500!important;
@@ -303,7 +302,13 @@ h1{
  -webkit-background-clip:text!important;
  background-clip:text!important;
 }
-h1 .heading-char{color:transparent!important;background:none!important}
+h1 .heading-char{
+ display:inline!important;
+ color:transparent!important;
+ background:linear-gradient(110deg,#292929 0%,#64666B 52%,#AEB2B8 100%)!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+}
 h2,h3,.visual-title{
  background:none!important;color:#342A22!important;
  -webkit-background-clip:initial!important;background-clip:initial!important;
