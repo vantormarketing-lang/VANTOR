@@ -291,6 +291,23 @@ h1 .heading-char,h2 .heading-char,h3 .heading-char,.visual-title .heading-char{b
 .hero h1{transform:translateY(-34px)!important}
 .hero-tag{transform:translateY(-34px)!important}
 @media(max-width:700px){.hero h1,.hero-tag{transform:translateY(-24px)!important}}
+
+/* ORVANA typography revision: burgundy-to-cyan gradient, no per-letter coloring */
+.heading-char{color:inherit!important;background:none!important}
+h1,h2,h3,.visual-title{
+ font-family:'Playfair Display',serif!important;
+ font-weight:500!important;
+ letter-spacing:0!important;
+ background:linear-gradient(110deg,#78213a 0%,#a33b5c 35%,#67b8d6 72%,#bcecff 100%)!important;
+ color:transparent!important;
+ -webkit-background-clip:text!important;
+ background-clip:text!important;
+}
+h1 .heading-char,h2 .heading-char,h3 .heading-char,.visual-title .heading-char{
+ color:transparent!important;
+ background:linear-gradient(110deg,#78213a 0%,#a33b5c 35%,#67b8d6 72%,#bcecff 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+}
 </style>
 </head>
 <body><div class="smoke" aria-hidden="true"></div>
