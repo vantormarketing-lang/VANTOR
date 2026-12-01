@@ -292,22 +292,28 @@ h1 .heading-char,h2 .heading-char,h3 .heading-char,.visual-title .heading-char{b
 .hero-tag{transform:translateY(-100px)!important}
 @media(max-width:700px){.hero h1,.hero-tag{transform:translateY(-76px)!important}}
 
-/* ORVANA typography revision: burgundy-to-cyan gradient, no per-letter coloring */
+/* ORVANA title only — warm burgundy to muted cyan gradient; restore other headings */
 .heading-char{color:inherit!important;background:none!important}
-h1,h2,h3,.visual-title{
+h1{
  font-family:'Playfair Display',serif!important;
  font-weight:500!important;
  letter-spacing:0!important;
- background:linear-gradient(110deg,#78213a 0%,#a33b5c 35%,#67b8d6 72%,#bcecff 100%)!important;
+ background:linear-gradient(110deg,#76263D 0%,#8E3E56 42%,#53818D 100%)!important;
  color:transparent!important;
  -webkit-background-clip:text!important;
  background-clip:text!important;
 }
-h1 .heading-char,h2 .heading-char,h3 .heading-char,.visual-title .heading-char{
+h1 .heading-char{
  color:transparent!important;
- background:linear-gradient(110deg,#78213a 0%,#a33b5c 35%,#67b8d6 72%,#bcecff 100%)!important;
+ background:linear-gradient(110deg,#76263D 0%,#8E3E56 42%,#53818D 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;
 }
+h2,h3,.visual-title{
+ background:none!important;color:#342A22!important;
+ -webkit-background-clip:initial!important;background-clip:initial!important;
+}
+h2 span{color:#9A8067!important}
+.service h3,.meta h3,.motion-card h3,.process-step h3,.story h3{color:#342A22!important}
 </style>
 </head>
 <body><div class="smoke" aria-hidden="true"></div>
