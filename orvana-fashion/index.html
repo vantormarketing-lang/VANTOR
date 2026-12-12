@@ -59,6 +59,32 @@
   footer .brandmark{width:auto}
 }
 
+
+/* ORVANA centered header: compact search above-right, clean wordmark, navigation below */
+.header .headmain{position:relative;display:block;min-height:91px;padding:0}
+.header .brandmark-main{position:absolute;left:50%;top:19px;transform:translateX(-50%);padding:0;margin:0;z-index:2}
+.header .brandmark-main strong{font:800 clamp(39px,4.2vw,52px)/1 'Playfair Display',Georgia,serif;letter-spacing:-2px;padding:0;border:0;background:linear-gradient(105deg,#20392d 0%,#49634b 48%,#b99d70 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.header .brandmark-main strong:before{display:none!important;content:none!important}
+.header .brandmark-main:after{display:none!important;content:none!important}
+.header .search{position:absolute;top:10px;right:4.5%;width:205px;max-width:205px;padding:6px 11px;justify-self:auto;border-radius:22px}
+.header .search input{font-size:11px}
+.header .head-actions{position:absolute;top:20px;left:4.5%;right:auto;gap:13px}
+.header .nav{padding:0 12px 14px;gap:32px}
+.header .brandmark-main small{display:none}
+.brandmark strong:before{display:none!important;content:none!important}
+.brandmark strong{border-bottom:0!important;padding-bottom:0!important}
+@media(max-width:560px){
+ .header .headmain{min-height:76px;padding:0}
+ .header .brandmark-main{top:19px;left:50%;transform:translateX(-50%);padding:0}
+ .header .brandmark-main strong{font-size:34px!important;letter-spacing:-1.8px}
+ .header .search{top:11px;right:10px;width:116px;max-width:116px;padding:6px 8px}
+ .header .search span{font-size:14px}
+ .header .search input{font-size:9px;min-width:0}
+ .header .head-actions{top:17px;left:9px;gap:4px}
+ .header .iconbtn{font-size:18px;padding:2px}
+ .header .nav{padding:0 12px 10px;gap:17px;font-size:11px}
+}
+
 </style>
 </head>
 <body>
