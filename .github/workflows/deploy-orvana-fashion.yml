@@ -24,6 +24,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install site dependencies for Pages Functions
+        run: npm --prefix ./orvana-fashion install --no-audit --no-fund
+
       - name: Install Wrangler
         run: npm install --global wrangler
 
