@@ -108,75 +108,82 @@
 }
 
 
-/* Mobile header: three aligned columns; search occupies exactly half the header */
+/* ORVANA signature wordmark + restored compact mobile header */
+.header .brandmark-main strong{
+  font-family:'Playfair Display',Georgia,serif!important;
+  font-style:italic!important;
+  font-weight:600!important;
+  font-size:clamp(39px,4.4vw,53px)!important;
+  letter-spacing:-3.2px!important;
+  line-height:1!important;
+  color:#20392d!important;
+  background:none!important;
+  -webkit-text-fill-color:currentColor!important;
+  text-shadow:0 1px 0 #fffaf6, 0 2px 0 #c9b58e!important;
+}
+.header .brandmark-main .logo-o{color:#20392d!important;position:relative}
+.header .brandmark-main .logo-o:after{
+  content:"";position:absolute;right:-1px;top:8px;width:7px;height:2px;
+  border-radius:3px;background:#c6a66e;transform:rotate(-42deg);
+}
+.header .brandmark-main strong .logo-gold{color:#b99a63!important;-webkit-text-fill-color:#b99a63!important}
 @media(max-width:560px){
   .header .headmain{
     display:grid!important;
-    grid-template-columns:20% 30% 50%!important;
+    grid-template-columns:1fr auto!important;
+    grid-template-rows:auto auto!important;
     align-items:center!important;
-    gap:0!important;
-    min-height:76px!important;
-    padding:8px 10px!important;
-    direction:ltr!important;
-  }
-  .header .head-actions{
-    position:static!important;
-    grid-column:1!important;
-    grid-row:1!important;
-    justify-self:start!important;
-    align-self:center!important;
-    display:flex!important;
-    align-items:center!important;
-    gap:2px!important;
-    white-space:nowrap!important;
+    gap:5px 10px!important;
+    min-height:0!important;
+    padding:11px 12px 8px!important;
+    direction:rtl!important;
   }
   .header .brandmark-main{
     position:static!important;
-    grid-column:2!important;
+    grid-column:1!important;
     grid-row:1!important;
     justify-self:center!important;
-    align-self:center!important;
-    width:100%!important;
-    min-width:0!important;
-    padding:0!important;
-    margin:0!important;
     transform:none!important;
-    text-align:center!important;
+    width:auto!important;
+    padding:2px 0!important;
+    margin:0!important;
   }
   .header .brandmark-main strong{
-    font-size:clamp(21px,6vw,29px)!important;
-    letter-spacing:-1.5px!important;
-    white-space:nowrap!important;
+    font-size:34px!important;
+    letter-spacing:-2.7px!important;
   }
+  .header .head-actions{
+    position:static!important;
+    grid-column:2!important;
+    grid-row:1!important;
+    justify-self:end!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:5px!important;
+  }
+  .header .iconbtn{font-size:19px!important;padding:2px!important}
   .header .search{
     position:static!important;
-    grid-column:3!important;
-    grid-row:1!important;
-    justify-self:stretch!important;
-    align-self:center!important;
-    width:100%!important;
-    max-width:none!important;
+    grid-column:1/-1!important;
+    grid-row:2!important;
+    justify-self:center!important;
+    width:78%!important;
+    max-width:245px!important;
     min-width:0!important;
-    margin:0!important;
-    padding:7px 9px!important;
-    box-sizing:border-box!important;
+    margin:3px auto 2px!important;
+    padding:7px 11px!important;
   }
-  .header .search input{
-    min-width:0!important;
-    width:100%!important;
-    font-size:9px!important;
-  }
-  .header .search span{font-size:14px!important;flex-shrink:0}
-  .header .iconbtn{font-size:17px!important;padding:2px!important}
+  .header .search input{font-size:10px!important;min-width:0!important}
+  .header .search span{font-size:15px!important;flex-shrink:0}
+  .header .nav{padding:0 12px 10px!important;gap:17px!important;font-size:11px!important}
 }
-
 </style>
 </head>
 <body>
 <header class="header">
  <div class="headmain">
   <div class="head-actions"><button class="iconbtn" aria-label="السلة" onclick="showCart()">♧<i class="count" id="cartCount">0</i></button><button class="iconbtn" aria-label="المفضلة" onclick="toast('قائمة المفضلة قريباً')">♡</button><button class="iconbtn" aria-label="الحساب" onclick="toast('تسجيل الحساب قريباً')">♙</button></div>
-  <div class="brandmark brandmark-main"><strong><span class="logo-o">O</span>RVANA</strong></div>
+  <div class="brandmark brandmark-main"><strong><span class="logo-o">O</span><span class="logo-gold">R</span>VANA</strong></div>
   <label class="search"><span>⌕</span><input id="search" placeholder="ابحث عن منتج أو علامة تجارية..." oninput="renderProducts()"></label>
  </div>
  <nav class="nav"><a class="active" href="#">الرئيسية</a><a href="#products" onclick="setCategory('نساء')">النساء</a><a href="#products" onclick="setCategory('رجال')">الرجال</a><a href="#products" onclick="setCategory('أطفال')">الأطفال</a><a href="#products">العروض</a><a href="#brands">أحدث المجموعات</a></nav>
