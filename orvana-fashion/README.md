@@ -1,48 +1,45 @@
-# ORVANA Fashion Marketplace — Prototype
+# ORVANA Fashion Marketplace
 
-A responsive Arabic-first clothing marketplace prototype based on the approved ORVANA reference design.
+Arabic-first multi-brand clothing marketplace. Every approved brand can have its own storefront while its active products appear in the shared marketplace.
 
-## Preview locally
-Open `index.html` in a browser. The page uses external image assets, Google Fonts, and Google's `model-viewer` component.
+## Local preview
+Open index.html in a browser. Product imagery and fonts are loaded from external sources.
 
-## Cloudflare Pages
-Create a new Pages project connected to this repository and choose the `clothing-marketplace` branch.
+## Cloudflare Pages deployment
+- Git branch: clothing-marketplace
+- Pages project: orvana-fashion
+- Root directory / build output: orvana-fashion / .
+- Build command: none (GitHub Actions installs the Functions dependency and deploys with Wrangler).
 
-- Framework preset: None
-- Root directory: `orvana-fashion`
-- Build command: leave empty
-- Build output directory: `.`
+## Current application modules
+- Public marketplace storefront with category filters, brand filtering, product search and product details.
+- Live catalog endpoint: GET /api/catalog.
+- Brand application form endpoint: POST /api/brand-applications.
+- Cash-on-delivery order endpoint: POST /api/orders with server-side product/stock validation and database order records.
+- Admin dashboard: /admin.html, for adding and managing brands and products.
+- Protected admin APIs: /api/admin/brands and /api/admin/products.
+- Browser cart persists between visits on the same device.
+- Human 3D model viewer supports drag rotation. It is not a true garment try-on yet; that requires fitted, rigged 3D clothing assets for each supported product.
 
-The live Pages URL is created by Cloudflare after the project is connected and deployed.
+## One-time Cloudflare Pages environment setup
+Open Cloudflare Dashboard → Workers & Pages → orvana-fashion → Settings → Variables and Secrets. Add these variables to Production (and Preview if you use preview deployments):
 
-## Prototype scope
-- Arabic-first responsive clothing marketplace UI
-- Brand filters, category filters, product search, product details, cart counter
-- Interactive human 3D viewer with drag-to-rotate controls
-- Sample catalog and sample imagery
+1. DATABASE_URL — the pooled connection string for the Neon project ORVANA Fashion, database orvana, production branch. Keep this server-side; never put it in browser code or commit it to GitHub.
+2. ADMIN_API_KEY — a long, randomly generated private key used only to access /admin.html and the protected admin APIs. Store it as a secret, not a plain-text variable.
 
-## 3D model
-The demo viewer uses Mint's Realistic Human GLB, released under CC0 1.0. It is a static human model. Real garment swapping on the body is not implemented yet: that requires compatible 3D garment assets (or a rigged avatar plus garment fitting/skin weights) for each supported product and color.
+Save the settings and redeploy the latest commit. The storefront continues to show sample products until the database environment is connected; after connection, the live API catalog takes precedence.
 
-Model source: https://mint.gg/free-3d-models/realistic-human
+## Neon backend
+Project: ORVANA Fashion (silent-pond-98215358), region aws-eu-central-1, database orvana, branch production.
+The provisioned schema includes brands, products, customers, orders, order_items, brand_applications, and Neon Auth tables. Neon Auth is enabled and the production Pages origin has been added to its trusted domains.
 
+## Production integrations still required before a public commercial launch
+- Replace the temporary admin-key gate with role-based Neon Auth sessions for platform administrators and brand owners.
+- Add secure brand-owner accounts and isolate each brand's inventory and order access.
+- Configure product image storage and upload permissions.
+- Connect a payment provider and shipping carrier; the current order flow is cash-on-delivery only with a temporary flat shipping fee.
+- Add transactional email / SMS notifications, cancellation and returns workflows.
+- Complete real 3D garment fitting assets and test on supported mobile devices.
+- Perform end-to-end security, privacy, accessibility, inventory-race and checkout tests.
 
-Deployment trigger: GitHub Actions deploys this folder to Cloudflare Pages when this branch changes.
-
-
-## Production backend foundation (provisioned)
-A dedicated Neon project named **ORVANA Fashion** has been created in `aws-eu-central-1`, with a `production` branch and an `orvana` database. The following schema is provisioned:
-
-- `brands`, `products` — brand catalog, product variants, prices and stock
-- `customers`, `orders`, `order_items` — checkout and order records
-- `brand_applications` — incoming brand onboarding requests
-- `neon_auth` — Managed Better Auth tables provisioned for future admin/brand accounts
-
-The database schema and auth service exist, but the static storefront is not yet connected to the API. Do not enter real customer orders or credentials until the API authorization, checkout validation, and deployment configuration are completed.
-
-## Remaining production integrations
-- Deploy a server-side API and connect it to the Neon database using server-only secrets.
-- Configure admin and brand-owner roles and permissions.
-- Connect product image uploads to object storage.
-- Connect a real payment provider and shipping workflow before enabling online payments or live fulfillment.
-- Run end-to-end tests for registration, catalog updates, inventory, checkout, and order management.
+Do not treat this as a fully commercial launch until the required secrets are configured and the remaining integrations and tests are complete.
