@@ -28,3 +28,21 @@ Model source: https://mint.gg/free-3d-models/realistic-human
 
 
 Deployment trigger: GitHub Actions deploys this folder to Cloudflare Pages when this branch changes.
+
+
+## Production backend foundation (provisioned)
+A dedicated Neon project named **ORVANA Fashion** has been created in `aws-eu-central-1`, with a `production` branch and an `orvana` database. The following schema is provisioned:
+
+- `brands`, `products` — brand catalog, product variants, prices and stock
+- `customers`, `orders`, `order_items` — checkout and order records
+- `brand_applications` — incoming brand onboarding requests
+- `neon_auth` — Managed Better Auth tables provisioned for future admin/brand accounts
+
+The database schema and auth service exist, but the static storefront is not yet connected to the API. Do not enter real customer orders or credentials until the API authorization, checkout validation, and deployment configuration are completed.
+
+## Remaining production integrations
+- Deploy a server-side API and connect it to the Neon database using server-only secrets.
+- Configure admin and brand-owner roles and permissions.
+- Connect product image uploads to object storage.
+- Connect a real payment provider and shipping workflow before enabling online payments or live fulfillment.
+- Run end-to-end tests for registration, catalog updates, inventory, checkout, and order management.
