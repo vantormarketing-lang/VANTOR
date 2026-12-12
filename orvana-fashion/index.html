@@ -92,15 +92,35 @@ const products=[
 {id:8,brand:'adidas',name:'طقم رياضي أطفال',cat:'أطفال',price:699,old:799,discount:'خصم 12%',img:'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=85',colors:['#252525','#7c8c75','#d4d0c8']}
 ];
 let category='الكل',brandFilter='',cart=0,current=null;
-function renderProducts(){const q=document.getElementById('search').value.trim().toLowerCase();const list=products.filter(p=>(category==='الكل'||p.cat===category)&&(!brandFilter||p.brand===brandFilter)&&(p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)));document.getElementById('resultCount').textContent=list.length+' منتجات';document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="product" onclick="openProduct(${p.id})"><div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="discount">${p.discount}</span><button class="heart" onclick="event.stopPropagation();toast('تمت الإضافة للمفضلة')">♡</button></div><div class="product-info"><div class="vendor">${p.brand}</div><h3>${p.name}</h3><div class="price">${p.price.toLocaleString('en-US')} EGP <span class="old">${p.old.toLocaleString('en-US')} EGP</span></div><button class="add" onclick="event.stopPropagation();addCart()">🛒 أضف إلى السلة</button></div></article>`).join('')||'<p>لا توجد منتجات مطابقة حالياً.</p>'}
+function renderProducts(){const q=document.getElementById('search').value.trim().toLowerCase();const list=products.filter(p=>(category==='الكل'||p.cat===category)&&(!brandFilter||p.brand===brandFilter)&&(p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)));document.getElementById('resultCount').textContent=list.length+' منتجات';document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="product" onclick="openProduct('${p.id}')"><div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="discount">${p.discount}</span><button class="heart" onclick="event.stopPropagation();toast('تمت الإضافة للمفضلة')">♡</button></div><div class="product-info"><div class="vendor">${p.brand}</div><h3>${p.name}</h3><div class="price">${p.price.toLocaleString('en-US')} EGP <span class="old">${p.old.toLocaleString('en-US')} EGP</span></div><button class="add" onclick="event.stopPropagation();addCart()">🛒 أضف إلى السلة</button></div></article>`).join('')||'<p>لا توجد منتجات مطابقة حالياً.</p>'}
 function setCategory(c,el){category=c;brandFilter='';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.textContent.trim()===(c==='الكل'?'الكل':c)));renderProducts()}
 function setBrand(b){brandFilter=b;category='الكل';document.querySelector('#products').scrollIntoView({behavior:'smooth'});renderProducts()}
-function openProduct(id){current=products.find(p=>p.id===id);document.getElementById('humanModel').cameraOrbit='0deg 75deg 2.8m';document.getElementById('modalBrand').textContent=current.brand;document.getElementById('modalTitle').textContent=current.name;document.getElementById('modalPrice').textContent=current.price.toLocaleString('en-US')+' EGP';document.getElementById('swatches').innerHTML=current.colors.map((c,i)=>`<button class="swatch ${i===0?'active':''}" style="background:${c}" aria-label="لون ${i+1}" onclick="chooseColor(this,'${c}')"></button>`).join('');document.getElementById('modalAdd').onclick=()=>{addCart();closeModal()};document.getElementById('productModal').classList.add('open')}
+function openProduct(id){current=products.find(p=>String(p.id)===String(id));if(!current)return;document.getElementById('humanModel').cameraOrbit='0deg 75deg 2.8m';document.getElementById('modalBrand').textContent=current.brand;document.getElementById('modalTitle').textContent=current.name;document.getElementById('modalPrice').textContent=current.price.toLocaleString('en-US')+' EGP';document.getElementById('swatches').innerHTML=current.colors.map((c,i)=>`<button class="swatch ${i===0?'active':''}" style="background:${c}" aria-label="لون ${i+1}" onclick="chooseColor(this,'${c}')"></button>`).join('');document.getElementById('modalAdd').onclick=()=>{addCart();closeModal()};document.getElementById('productModal').classList.add('open')}
 function chooseColor(el,color){document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('modalDesc').textContent='اللون المختار: '+color+' — اختر المقاس المناسب. معاينة تبديل الملابس على جسم الشخصية ستكتمل عند إضافة ملفات الملابس ثلاثية الأبعاد.';toast('تم اختيار اللون')}
 function closeModal(){document.getElementById('productModal').classList.remove('open')}
 function addCart(){cart++;document.getElementById('cartCount').textContent=cart;toast('تمت إضافة المنتج إلى السلة')}
 function showCart(){toast(cart?'عدد المنتجات في السلة: '+cart:'السلة فارغة حالياً')}
 let toastTimer;function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
 renderProducts();
+
+async function loadLiveCatalog(){
+  try{
+    const response=await fetch('/api/catalog');
+    if(!response.ok)return;
+    const payload=await response.json();
+    if(!payload.ok||!Array.isArray(payload.products))return;
+    const live=payload.products.map(p=>({
+      id:p.id,brand:p.brand_name,name:p.name,
+      cat:p.audience==='men'?'رجال':p.audience==='women'?'نساء':p.audience==='kids'?'أطفال':p.category,
+      price:Number(p.price),old:Number(p.compare_at_price||p.price),
+      discount:p.compare_at_price&&Number(p.compare_at_price)>Number(p.price)?'عرض خاص':'',
+      img:Array.isArray(p.images)&&p.images.length?p.images[0]:'',
+      colors:Array.isArray(p.colors)&&p.colors.length?p.colors:['#642b40','#cbb9e8','#263b2f'],
+      sizes:p.sizes||[],stock:p.stock,slug:p.slug
+    }));
+    if(live.length){products.splice(0,products.length,...live);renderProducts();}
+  }catch(error){console.info('Demo products remain visible until the live API is configured.');}
+}
+loadLiveCatalog();
 </script>
 </body></html>
