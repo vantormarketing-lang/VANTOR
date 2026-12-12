@@ -25,3 +25,6 @@ The live Pages URL is created by Cloudflare after the project is connected and d
 The demo viewer uses Mint's Realistic Human GLB, released under CC0 1.0. It is a static human model. Real garment swapping on the body is not implemented yet: that requires compatible 3D garment assets (or a rigged avatar plus garment fitting/skin weights) for each supported product and color.
 
 Model source: https://mint.gg/free-3d-models/realistic-human
+
+
+Deployment trigger: GitHub Actions deploys this folder to Cloudflare Pages when this branch changes.
