@@ -26,7 +26,7 @@ export async function onRequestPost({ request, env }) {
                (item->>'quantity')::integer AS quantity,
                item->>'selected_size' AS selected_size,
                item->>'selected_color' AS selected_color
-        FROM jsonb_array_elements(${JSON.stringify(cleanItems)}::jsonb) AS item
+        FROM jsonb_array_elements(${JSON.stringify(cleanItems)}::jsonb) AS x(item)
       ),
       valid AS (
         SELECT p.id, p.name, p.price, p.stock, b.name AS brand_name,
