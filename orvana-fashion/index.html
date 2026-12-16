@@ -585,12 +585,12 @@ async function loadLiveCatalog(){
     if(!response.ok)return;
     const payload=await response.json();
     if(!payload.ok||!Array.isArray(payload.products))return;
-    const live=payload.products.map(p=>({
+    const live=payload.products.map((p,index)=>({
       id:p.id,brand:p.brand_name,name:p.name,
-      cat:p.audience==='men'?'رجال':p.audience==='women'?'نساء':p.audience==='kids'?'أطفال':p.category,
+      cat:p.audience==='men'?'رجال':p.audience==='women'?'نساء':p.audience==='kids'?'أطفال':(p.category==='أحذية'?'أحذية':p.category),
       price:Number(p.price),old:Number(p.compare_at_price||p.price),
       discount:p.compare_at_price&&Number(p.compare_at_price)>Number(p.price)?'عرض خاص':'',
-      img:Array.isArray(p.images)&&p.images.length?p.images[0]:(products[0]?.img||''),description:p.description||'',
+      img:Array.isArray(p.images)&&p.images.length?p.images[0]:(products[index%products.length]?.img||''),description:p.description||'',
       colors:Array.isArray(p.colors)&&p.colors.length?p.colors:['#642b40','#cbb9e8','#263b2f'],
       sizes:p.sizes||[],stock:p.stock,slug:p.slug
     }));
