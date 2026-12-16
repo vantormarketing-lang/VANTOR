@@ -28,29 +28,25 @@ Open Cloudflare Dashboard → Workers & Pages → orvana-fashion → Settings �
 1. `DATABASE_URL` — the pooled connection string for the Neon project ORVANA Fashion, database `orvana`. Keep it server-side; never put it in browser code or commit it to GitHub.
 2. `SESSION_SECRET` — a fresh random secret of at least 32 characters used to sign secure admin and brand sessions.
 3. `OWNER_SETUP_KEY` — a separate one-time owner bootstrap key. Do not reuse a password or expose this value in the browser.
+4. `NEON_STORAGE_ACCESS_KEY_ID` — Neon storage credential ID, stored as a Production secret.
+5. `NEON_STORAGE_SECRET_ACCESS_KEY` — matching Neon S3 secret, stored as a Production secret.
 
-### Product image storage (required for direct uploads)
+### Product image storage
 
-Create an R2 bucket in Cloudflare, for example `orvana-product-images`. Then open the Pages project → Settings → Functions → R2 bucket bindings and add:
+Product photos are stored in Neon Object Storage, bucket `orvana-product-images`, in the ORVANA Fashion production branch (Frankfurt / `eu-central-1`). The Cloudflare Pages Functions connect to the branch's S3-compatible endpoint using a scoped Neon credential. The credential must have `storage:read` and `storage:write` scopes. Keep both values in Cloudflare Production Secrets; never commit them or expose them in browser code.
 
-- Variable name: `PRODUCT_IMAGES`
-- R2 bucket: `orvana-product-images`
+The admin and brand dashboards support uploading up to five JPG, PNG, or WebP images per product (5 MB maximum per image). Uploads require an active platform-admin or brand session. Images are served through the site's `/media/products/` route. Existing external image URLs remain supported.
 
-Redeploy after adding the binding. The admin and brand dashboards then support uploading up to five JPG, PNG, or WebP images per product (5 MB maximum per image). Images are stored in the private R2 bucket and served through the site's `/media/products/` route.
-
-If the R2 binding is missing, the upload endpoint returns a clear setup message; existing external image URLs remain supported.
-
-Save the settings and redeploy the latest commit. The storefront uses the live API catalog when the database is connected. Add real brands and products before customers can place meaningful orders.
+After adding or changing environment secrets, redeploy the latest commit so Pages Functions receive the new values.
 
 ## Neon backend
-Project: ORVANA Fashion (silent-pond-98215358), region aws-eu-central-1, database orvana, branch production.
-The provisioned schema includes brands, products, customers, orders, order_items, brand_applications, and Neon Auth tables. Neon Auth is enabled and the production Pages origin has been added to its trusted domains.
+Project: ORVANA Fashion (`silent-pond-98215358`), region `aws-eu-central-1`, database `orvana`, branch `br-holy-silence-bg1nhr4w`.
+The provisioned schema includes brands, products, customers, orders, order_items, brand_applications, and Neon Auth tables.
 
 ## Production integrations still required before a public commercial launch
 - Complete end-to-end verification of the current role-based, server-side admin and brand sessions, and rotate the one-time owner setup secret after the owner account is created.
-- Add actual brands and products with verified images, prices, sizes, colors, and stock. The current production catalog is empty.
-- Add secure brand-owner accounts and isolate each brand's inventory and order access.
-- Configure product image storage and upload permissions.
+- Add actual brands and products with verified images, prices, sizes, colors, and stock. The current production catalog may still be empty.
+- Create and test secure brand-owner accounts and confirm each brand can access only its own inventory and orders.
 - Connect a payment provider and shipping carrier; the current order flow is cash-on-delivery only with a temporary flat shipping fee.
 - Add transactional email / SMS notifications, cancellation and returns workflows.
 - Complete real 3D garment fitting assets and test on supported mobile devices.
