@@ -22,7 +22,6 @@ export async function onRequest({request,env}) {
       return json({ok:false,message:"كلمة المرور يجب ألا تقل عن 10 أحرف."},400);
     }
 
-    // Validate every required secret before creating the database account.
     if(!env.DATABASE_URL) {
       return json({ok:false,code:"BOOTSTRAP_CONFIG_DATABASE_URL",message:"إعداد اتصال قاعدة البيانات ناقص في Cloudflare."},503);
     }
@@ -37,8 +36,17 @@ export async function onRequest({request,env}) {
       return json({ok:false,message:"تم إعداد حساب الإدارة بالفعل. استخدم تسجيل الدخول."},409);
     }
 
+    stage="password_salt";
+    let salt;
+    try {
+      salt=crypto.randomUUID()+crypto.randomUUID();
+    } catch(error) {
+      const failure=new Error("Secure salt generation failed: "+(error?.name||"Error"));
+      failure.code="BOOTSTRAP_PASSWORD_SALT";
+      throw failure;
+    }
+
     stage="password_hash";
-    const salt=crypto.randomUUID()+crypto.randomUUID();
     const hash=await passwordHash(password,salt);
 
     stage="owner_insert";
@@ -52,6 +60,7 @@ export async function onRequest({request,env}) {
     console.error("[ORVANA_BOOTSTRAP_FAILURE]",stage,error?.name||"Error",error?.message||String(error));
     const code=error?.code||({
       database_check:"BOOTSTRAP_DATABASE",
+      password_salt:"BOOTSTRAP_PASSWORD_SALT",
       password_hash:"BOOTSTRAP_PASSWORD_HASH",
       owner_insert:"BOOTSTRAP_OWNER_INSERT",
       session_create:"BOOTSTRAP_SESSION"
