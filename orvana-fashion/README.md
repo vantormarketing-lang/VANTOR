@@ -47,7 +47,7 @@ Project: ORVANA Fashion (silent-pond-98215358), region aws-eu-central-1, databas
 The provisioned schema includes brands, products, customers, orders, order_items, brand_applications, and Neon Auth tables. Neon Auth is enabled and the production Pages origin has been added to its trusted domains.
 
 ## Production integrations still required before a public commercial launch
-- Replace the temporary admin-key gate with role-based Neon Auth sessions for platform administrators and brand owners.
+- Complete end-to-end verification of the current role-based, server-side admin and brand sessions, and rotate the one-time owner setup secret after the owner account is created.
 - Add actual brands and products with verified images, prices, sizes, colors, and stock. The current production catalog is empty.
 - Add secure brand-owner accounts and isolate each brand's inventory and order access.
 - Configure product image storage and upload permissions.
