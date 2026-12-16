@@ -436,6 +436,40 @@ footer{background:#302820!important}
 }
 @media(prefers-reduced-motion:reduce){.mannequin-turntable{animation:none}}
 
+
+/* Circular orbit of fashion product cards */
+.orbit-stage{position:absolute;z-index:2;right:4%;top:5%;bottom:18%;width:50%;display:flex;align-items:center;justify-content:center;perspective:1100px;overflow:visible}
+.orbit-ring{position:relative;width:260px;height:350px;transform-style:preserve-3d;animation:orvanaFashionOrbit 8s linear infinite}
+.orbit-card{position:absolute;left:50%;top:50%;width:190px;height:285px;overflow:hidden;border:1px solid #ffffffa8;border-radius:13px;background:#f5eee5;box-shadow:0 18px 38px #5c48352b;transform-style:preserve-3d;backface-visibility:hidden}
+.orbit-card img{width:100%;height:100%;object-fit:cover;display:block}
+.orbit-card span{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 11px;background:linear-gradient(0deg,#201811b8,transparent);color:#fff;font:500 13px Arial,sans-serif;letter-spacing:.04em;text-align:center}
+.orbit-card-one{transform:translate(-50%,-50%) rotateY(0deg) translateZ(205px)}
+.orbit-card-two{transform:translate(-50%,-50%) rotateY(90deg) translateZ(205px)}
+.orbit-card-three{transform:translate(-50%,-50%) rotateY(180deg) translateZ(205px)}
+.orbit-card-four{transform:translate(-50%,-50%) rotateY(270deg) translateZ(205px)}
+.orbit-floor{position:absolute;bottom:1%;left:12%;right:12%;height:20px;border-radius:50%;background:#78634d28;filter:blur(13px)}
+@keyframes orvanaFashionOrbit{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@media(max-width:760px){
+ .orbit-stage{right:-2%;top:12%;bottom:23%;width:59%;perspective:850px}
+ .orbit-ring{width:190px;height:275px;animation-duration:7s}
+ .orbit-card{width:145px;height:218px;border-radius:10px}
+ .orbit-card-one{transform:translate(-50%,-50%) rotateY(0deg) translateZ(155px)}
+ .orbit-card-two{transform:translate(-50%,-50%) rotateY(90deg) translateZ(155px)}
+ .orbit-card-three{transform:translate(-50%,-50%) rotateY(180deg) translateZ(155px)}
+ .orbit-card-four{transform:translate(-50%,-50%) rotateY(270deg) translateZ(155px)}
+ .orbit-card span{font-size:10px;padding:17px 5px 8px}
+}
+@media(max-width:390px){
+ .orbit-stage{right:-8%;width:63%;top:14%;bottom:23%}
+ .orbit-ring{width:165px;height:245px}
+ .orbit-card{width:126px;height:190px}
+ .orbit-card-one{transform:translate(-50%,-50%) rotateY(0deg) translateZ(133px)}
+ .orbit-card-two{transform:translate(-50%,-50%) rotateY(90deg) translateZ(133px)}
+ .orbit-card-three{transform:translate(-50%,-50%) rotateY(180deg) translateZ(133px)}
+ .orbit-card-four{transform:translate(-50%,-50%) rotateY(270deg) translateZ(133px)}
+}
+@media(prefers-reduced-motion:reduce){.orbit-ring{animation:none}}
+
 </style>
 </head>
 <body>
@@ -461,36 +495,14 @@ footer{background:#302820!important}
    <p class="studio-subtitle">Discover pieces that define your style.</p>
    <button class="dark-shop-cta studio-cta" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
   </div>
-  <div class="mannequin-stage" aria-label="مانيكان أزياء يدور لعرض الملابس">
-   <div class="mannequin-turntable">
-    <svg class="fashion-mannequin" viewBox="0 0 520 760" role="img" aria-label="مانيكان يرتدي بدلة بلون التوب">
-     <defs>
-      <linearGradient id="suitFabric" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a18a"/><stop offset=".48" stop-color="#8d7662"/><stop offset="1" stop-color="#665443"/></linearGradient>
-      <linearGradient id="shirtFabric" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#ded6ca"/></linearGradient>
-      <linearGradient id="mannequinBody" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e8dfd3"/><stop offset=".5" stop-color="#cfc2b3"/><stop offset="1" stop-color="#a99b8c"/></linearGradient>
-     </defs>
-     <ellipse cx="260" cy="724" rx="150" ry="17" fill="#6b5948" opacity=".18"/>
-     <path d="M235 94 Q260 77 285 94 L291 154 Q260 174 229 154Z" fill="url(#mannequinBody)"/>
-     <ellipse cx="260" cy="67" rx="52" ry="65" fill="url(#mannequinBody)"/>
-     <path d="M224 48 Q260 25 296 48" fill="none" stroke="#f8f1e8" stroke-width="4" opacity=".6"/>
-     <path d="M207 157 Q173 164 146 198 L104 375 Q98 399 119 409 L151 418 L184 296 L179 506 Q260 536 341 506 L336 296 L369 418 L401 409 Q422 399 416 375 L374 198 Q347 164 313 157 L285 145 L260 183 L235 145Z" fill="url(#suitFabric)" stroke="#695747" stroke-width="3"/>
-     <path d="M235 145 L260 183 L285 145 L311 161 L284 249 L260 222 L236 249 L209 161Z" fill="url(#shirtFabric)" stroke="#c9bdae" stroke-width="2"/>
-     <path d="M260 183 L245 223 L260 248 L275 223Z" fill="#725344"/>
-     <path d="M207 157 L237 146 L260 183 L229 269 L194 216Z" fill="#a58e78"/>
-     <path d="M313 157 L283 146 L260 183 L291 269 L326 216Z" fill="#7b6654"/>
-     <path d="M229 269 L260 222 L291 269 L309 495 Q260 516 211 495Z" fill="url(#suitFabric)" opacity=".95"/>
-     <path d="M244 283 L260 301 L276 283" fill="none" stroke="#d8cabb" stroke-width="3"/>
-     <path d="M194 216 L228 270 L215 338 L181 317Z M326 216 L292 270 L305 338 L339 317Z" fill="#927b65"/>
-     <path d="M260 302 L260 486" stroke="#594838" stroke-width="2" opacity=".65"/>
-     <circle cx="273" cy="337" r="4" fill="#d8c6ae"/><circle cx="273" cy="371" r="4" fill="#d8c6ae"/><circle cx="273" cy="405" r="4" fill="#d8c6ae"/>
-     <path d="M180 504 Q260 524 340 504 L352 690 Q307 710 267 695 L260 548 L250 695 Q210 710 168 690Z" fill="#55483d"/>
-     <path d="M260 548 L260 696" stroke="#c2b19e" stroke-width="2" opacity=".45"/>
-     <path d="M170 688 Q211 703 250 692 L249 728 Q209 742 151 727 L145 712Z M269 692 Q310 703 350 688 L375 712 L369 728 Q311 742 270 728Z" fill="#3e342d"/>
-     <path d="M188 210 L143 390 L161 397 L206 254 M332 210 L377 390 L359 397 L314 254" fill="none" stroke="#7e6955" stroke-width="12" stroke-linecap="round"/>
-     <path d="M210 315 Q229 325 247 315 M273 315 Q291 325 310 315" stroke="#cdbba7" stroke-width="2" fill="none" opacity=".55"/>
-    </svg>
+  <div class="mannequin-stage orbit-stage" aria-label="مجموعة ملابس تدور في عرض دائري">
+   <div class="orbit-ring">
+    <article class="orbit-card orbit-card-one"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=90" alt="جاكيت أنيق"><span>Outerwear</span></article>
+    <article class="orbit-card orbit-card-two"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=90" alt="قميص كلاسيكي"><span>Essentials</span></article>
+    <article class="orbit-card orbit-card-three"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=90" alt="جينز"><span>Denim</span></article>
+    <article class="orbit-card orbit-card-four"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=90" alt="حذاء أنيق"><span>Accessories</span></article>
    </div>
-   <div class="stage-shadow"></div>
+   <div class="orbit-floor"></div>
   </div>
   <div class="dark-category-row">
    <button class="dark-category" onclick="setCategory('أحذية')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=85" alt="Accessories"><span>Accessories</span></button>
