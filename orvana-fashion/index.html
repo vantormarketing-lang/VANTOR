@@ -557,16 +557,7 @@ footer{background:#302820!important}
 <div class="modal" id="productModal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><div class="modal-image"><img id="modelPreviewImage" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=85" alt="صورة المنتج المختار" style="width:100%;height:100%;min-height:520px;object-fit:cover;position:absolute;inset:0"><div class="model-tag">معاينة المنتج</div></div><div class="modal-info"><div class="vendor" id="modalBrand"></div><h2 id="modalTitle"></h2><p id="modalDesc">خامة مريحة وقصة عصرية، متوفرة بألوان ومقاسات متعددة.</p><div class="price" id="modalPrice"></div><h4>اختاري اللون</h4><div class="swatches" id="swatches"></div><h4>اختاري المقاس</h4><div class="sizes"><button class="size">S</button><button class="size active">M</button><button class="size">L</button><button class="size">XL</button></div><p class="model-note">تجربة تنسيق الملابس على المانيكان ثلاثي الأبعاد قيد التجهيز.</p><button class="btn" style="width:100%" id="modalAdd">أضف إلى السلة</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const products=[
-{id:1,brand:'ZARA',name:'قميص رجالي كلاسيك',cat:'رجال',price:799,old:999,discount:'20% خصم',img:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=85',colors:['#697b68','#d8d0c5','#252525']},
-{id:2,brand:'MANGO',name:'فستان نسائي أنيق',cat:'نساء',price:849,old:999,discount:'15% خصم',img:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85',colors:['#d9c9b9','#b9a4a0','#343a35']},
-{id:3,brand:'Kids Style',name:'هودي أطفال',cat:'أطفال',price:549,old:649,discount:'15% خصم',img:'https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=700&q=85',colors:['#dca8a9','#7c8c75','#e5dfd2']},
-{id:4,brand:'NIKE',name:'سنيكر رياضي',cat:'أحذية',price:1499,old:1999,discount:'25% خصم',img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85',colors:['#d9a2a5','#e7e2d8','#242424']},
-{id:5,brand:'PULL&BEAR',name:'تيشيرت أوفر سايز',cat:'رجال',price:499,old:599,discount:'خصم 15%',img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85',colors:['#eee9df','#252525','#78836e']},
-{id:6,brand:'H&M',name:'جاكيت كاجوال',cat:'نساء',price:1199,old:1399,discount:'خصم 14%',img:'https://images.unsplash.com/photo-1548624149-fc5cbb6e7d1b?auto=format&fit=crop&w=700&q=85',colors:['#b8a18d','#697b68','#30302e']},
-{id:7,brand:'BERSHKA',name:'لوك ستريت وير',cat:'رجال',price:999,old:1199,discount:'خصم 17%',img:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85',colors:['#777e6b','#d2c7b9','#282828']},
-{id:8,brand:'adidas',name:'طقم رياضي أطفال',cat:'أطفال',price:699,old:799,discount:'خصم 12%',img:'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=85',colors:['#252525','#7c8c75','#d4d0c8']}
-];
+const products=[];
 let category='الكل',brandFilter='',cart=0,current=null;
 function renderProducts(){const grid=document.getElementById('productGrid');if(!grid)return;const q=(document.getElementById('search')?.value||'').trim().toLowerCase();const shown=products.filter(p=>{const cat=String(p.cat||'');const catOk=category==='الكل'||(category==='العروض'?Number(p.old||0)>Number(p.price):cat===category);const brandOk=!brandFilter||String(p.brand).toLowerCase()===brandFilter.toLowerCase();const searchOk=!q||[p.name,p.brand,p.description].join(' ').toLowerCase().includes(q);return catOk&&brandOk&&searchOk});grid.innerHTML=shown.map(p=>`<article class="product" onclick="openProduct('${p.id}')"><div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div><div class="product-info"><div class="vendor">${p.brand}</div><h3>${p.name}</h3><div class="price">${Number(p.price).toLocaleString('en-US')} EGP</div></div></article>`).join('')||'<p class="hint">لا توجد منتجات مطابقة لبحثك.</p>';const count=document.getElementById('resultCount');if(count)count.textContent='عدد المنتجات: '+shown.length;}
 function setCategory(c,el){category=c;brandFilter='';renderProducts()}
@@ -586,7 +577,7 @@ async function loadLiveCatalog(){
     const payload=await response.json();
     if(!payload.ok||!Array.isArray(payload.products))return;
     const live=payload.products.map((p,index)=>({
-      id:p.id,brand:p.brand_name,name:p.name,
+      id:p.id,brand:p.brand_name,brandSlug:p.brand_slug,name:p.name,
       cat:p.audience==='men'?'رجال':p.audience==='women'?'نساء':p.audience==='kids'?'أطفال':(p.category==='أحذية'?'أحذية':p.category),
       price:Number(p.price),old:Number(p.compare_at_price||p.price),
       discount:p.compare_at_price&&Number(p.compare_at_price)>Number(p.price)?'عرض خاص':'',
@@ -594,9 +585,9 @@ async function loadLiveCatalog(){
       colors:Array.isArray(p.colors)&&p.colors.length?p.colors:['#642b40','#cbb9e8','#263b2f'],
       sizes:p.sizes||[],stock:p.stock,slug:p.slug
     }));
-    if(live.length){products.splice(0,products.length,...live);renderProducts();
+    if(live.length){products.splice(0,products.length,...live);const requestedBrand=new URLSearchParams(location.search).get('brand');const selectedBrand=payload.brands?.find(b=>b.slug===requestedBrand);if(selectedBrand){brandFilter=selectedBrand.name;category='الكل';}renderProducts();
       const strip=document.querySelector('.brands');
-      if(strip&&Array.isArray(payload.brands)){strip.innerHTML='';payload.brands.forEach(brand=>{const btn=document.createElement('button');btn.className='brand-chip';btn.textContent=brand.name;btn.addEventListener('click',()=>location.href='brand.html?slug='+encodeURIComponent(brand.slug));strip.appendChild(btn);});const all=document.createElement('button');all.className='brand-chip';all.textContent='كل البراندات';all.addEventListener('click',()=>{brandFilter='';category='الكل';renderProducts();document.querySelector('#products').scrollIntoView({behavior:'smooth'});});strip.appendChild(all);}
+      if(strip&&Array.isArray(payload.brands)){strip.innerHTML='';payload.brands.forEach(brand=>{const btn=document.createElement('button');btn.className='brand-chip';btn.textContent=brand.name;btn.addEventListener('click',()=>location.href='/?brand='+encodeURIComponent(brand.slug)+'#products');strip.appendChild(btn);});const all=document.createElement('button');all.className='brand-chip';all.textContent='كل البراندات';all.addEventListener('click',()=>{brandFilter='';category='الكل';renderProducts();document.querySelector('#products').scrollIntoView({behavior:'smooth'});});strip.appendChild(all);}
       const target=new URLSearchParams(location.search).get('product');if(target)openProduct(target);
     }
   }catch(error){console.info('Demo products remain visible until the live API is configured.');}
