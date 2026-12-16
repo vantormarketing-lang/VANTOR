@@ -21,13 +21,26 @@ Open index.html in a browser. Product imagery and fonts are loaded from external
 - Browser cart persists between visits on the same device.
 - Human 3D model viewer supports drag rotation. It is not a true garment try-on yet; that requires fitted, rigged 3D clothing assets for each supported product.
 
-## One-time Cloudflare Pages environment setup
-Open Cloudflare Dashboard → Workers & Pages → orvana-fashion → Settings → Variables and Secrets. Add these variables to Production (and Preview if you use preview deployments):
+## Cloudflare Pages environment setup
 
-1. DATABASE_URL — the pooled connection string for the Neon project ORVANA Fashion, database orvana, production branch. Keep this server-side; never put it in browser code or commit it to GitHub.
-2. ADMIN_API_KEY — a long, randomly generated private key used only to access /admin.html and the protected admin APIs. Store it as a secret, not a plain-text variable.
+Open Cloudflare Dashboard → Workers & Pages → orvana-fashion → Settings → Variables and Secrets. Add these Production secrets/variables:
 
-Save the settings and redeploy the latest commit. The storefront uses the live API catalog when the database is connected. The production database currently has no brands or products, so the owner must add real brand and product records before customers can place meaningful orders.
+1. `DATABASE_URL` — the pooled connection string for the Neon project ORVANA Fashion, database `orvana`. Keep it server-side; never put it in browser code or commit it to GitHub.
+2. `SESSION_SECRET` — a fresh random secret of at least 32 characters used to sign secure admin and brand sessions.
+3. `OWNER_SETUP_KEY` — a separate one-time owner bootstrap key. Do not reuse a password or expose this value in the browser.
+
+### Product image storage (required for direct uploads)
+
+Create an R2 bucket in Cloudflare, for example `orvana-product-images`. Then open the Pages project → Settings → Functions → R2 bucket bindings and add:
+
+- Variable name: `PRODUCT_IMAGES`
+- R2 bucket: `orvana-product-images`
+
+Redeploy after adding the binding. The admin and brand dashboards then support uploading up to five JPG, PNG, or WebP images per product (5 MB maximum per image). Images are stored in the private R2 bucket and served through the site's `/media/products/` route.
+
+If the R2 binding is missing, the upload endpoint returns a clear setup message; existing external image URLs remain supported.
+
+Save the settings and redeploy the latest commit. The storefront uses the live API catalog when the database is connected. Add real brands and products before customers can place meaningful orders.
 
 ## Neon backend
 Project: ORVANA Fashion (silent-pond-98215358), region aws-eu-central-1, database orvana, branch production.
