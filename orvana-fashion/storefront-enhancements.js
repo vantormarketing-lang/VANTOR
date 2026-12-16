@@ -2,6 +2,8 @@
   let cartLines = [];
   try { cartLines = JSON.parse(localStorage.getItem("orvana-cart") || "[]"); } catch {}
   const $ = (s) => document.querySelector(s);
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  if (!Array.isArray(cartLines)) cartLines = [];
   const modalStyle = `
     .orv-overlay{position:fixed;inset:0;z-index:1000;background:#25251f99;display:none;place-items:center;padding:14px}
     .orv-overlay.open{display:grid}.orv-dialog{width:min(650px,100%);max-height:92vh;overflow:auto;background:#fffaf6;border-radius:18px;padding:25px;position:relative;box-shadow:0 25px 80px #17130f44}
@@ -35,14 +37,24 @@
   function renderCart() {
     const rows = $("#orvCartRows");
     const form = $("#orvCheckout");
-    if (!cartLines.length) { rows.innerHTML = '<p class="orv-note">السلة فارغة حالياً. اختار المنتجات اللي تعجبك.</p>'; form.hidden = true; return; }
+    const visible = cartLines.map((line, index) => ({line, index, product: products.find(x => String(x.id) === String(line.id))})).filter(x => x.product);
+    if (!visible.length) {
+      rows.innerHTML = '<p class="orv-note">السلة فارغة حالياً. اختار المنتجات اللي تعجبك.</p>';
+      form.hidden = true;
+      return;
+    }
     form.hidden = false;
     let total = 0;
-    rows.innerHTML = cartLines.map(line => {
-      const p = products.find(x => String(x.id) === String(line.id));
-      if (!p) return "";
-      total += Number(p.price) * line.quantity;
-      return '<div class="orv-line"><span>' + p.name + ' · ' + p.brand + '<br><b>' + Number(p.price).toLocaleString("en-US") + ' EGP</b></span><span><button type="button" data-qty="-1" data-id="' + p.id + '">−</button> ' + line.quantity + ' <button type="button" data-qty="1" data-id="' + p.id + '">+</button> <button type="button" data-remove="' + p.id + '">حذف</button></span></div>';
+    rows.innerHTML = visible.map(({line, index, product}) => {
+      const price = Number(product.price) || 0;
+      const quantity = Math.max(1, Math.min(10, Number(line.quantity) || 1));
+      total += price * quantity;
+      return '<div class="orv-line"><span>' + safe(product.name) + ' · ' + safe(product.brand) +
+        '<br><small>المقاس: ' + safe(line.size || "—") + ' · اللون: ' + safe(line.color || "—") + '</small>' +
+        '<br><b>' + price.toLocaleString("en-US") + ' EGP</b></span><span>' +
+        '<button type="button" data-qty="-1" data-line="' + index + '">−</button> ' + quantity +
+        ' <button type="button" data-qty="1" data-line="' + index + '">+</button> ' +
+        '<button type="button" data-remove="' + index + '">حذف</button></span></div>';
     }).join("");
     rows.innerHTML += '<div class="orv-line"><b>الإجمالي قبل الشحن</b><b>' + total.toLocaleString("en-US") + ' EGP</b></div>';
   }
