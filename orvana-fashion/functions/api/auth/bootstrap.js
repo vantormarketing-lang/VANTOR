@@ -50,12 +50,12 @@ export async function onRequest({request,env}) {
     return json({ok:true,role:"platform_admin",email},200,{"set-cookie":sessionCookie(token)});
   } catch(error) {
     console.error("[ORVANA_BOOTSTRAP_FAILURE]",stage,error?.name||"Error",error?.message||String(error));
-    const code={
+    const code=error?.code||({
       database_check:"BOOTSTRAP_DATABASE",
       password_hash:"BOOTSTRAP_PASSWORD_HASH",
       owner_insert:"BOOTSTRAP_OWNER_INSERT",
       session_create:"BOOTSTRAP_SESSION"
-    }[stage]||"BOOTSTRAP_INTERNAL";
+    }[stage]||"BOOTSTRAP_INTERNAL");
     return json({ok:false,code,message:"فشل إنشاء حساب المالك. رمز التشخيص: "+code},503);
   }
 }
