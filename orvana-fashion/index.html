@@ -862,12 +862,16 @@ body{font-family:Cairo,Arial,sans-serif}
  window.setBrand=function(value){brandFilter=value||'';category='الكل';window.renderProducts();document.querySelector('#products')?.scrollIntoView({behavior:'smooth'});};
  window.openProduct=function(id){
   current=products.find(p=>String(p.id)===String(id));if(!current)return;
+  const sizes=Array.isArray(current.sizes)&&current.sizes.length?current.sizes:["S","M","L","XL"];
+  current.selectedSize=String(sizes[0]);
+  current.selectedColor=Array.isArray(current.colors)&&current.colors.length?String(current.colors[0]):"";
   const preview=document.getElementById('modelPreviewImage');if(preview)preview.src=current.img||demoFallback[0];
   document.getElementById('modalBrand').textContent=current.brand||'';
   document.getElementById('modalTitle').textContent=current.name||'';
   document.getElementById('modalPrice').textContent=Number(current.price||0).toLocaleString('en-US')+' EGP';
   document.getElementById('modalDesc').textContent=current.description||'اختر اللون والمقاس المناسبين قبل إضافة المنتج إلى السلة.';
-  document.getElementById('swatches').innerHTML=(current.colors||[]).map((color,i)=>'<button class="swatch '+(i===0?'active':'')+'" style="background:'+safe(color)+'" aria-label="اللون '+(i+1)+'" onclick="chooseColor(this,\''+safe(color)+'\')"></button>').join('');
+  document.getElementById('swatches').innerHTML=(current.colors||[]).map((color,i)=>'<button class="swatch '+(i===0?'active':'')+'" style="background:'+safe(color)+'" aria-label="اللون '+(i+1)+'" onclick="chooseColor(this,\\''+safe(color)+'\\')"></button>').join('');
+  document.querySelector('.sizes').innerHTML=sizes.map((size,i)=>'<button type="button" class="size '+(i===0?'active':'')+'">'+safe(size)+'</button>').join('');
   document.getElementById('modalAdd').onclick=()=>{addCart(current.id);closeModal();};
   document.getElementById('productModal').classList.add('open');
  };
