@@ -526,35 +526,35 @@ footer{background:#302820!important}
   </div>
   <label class="search dark-search"><input id="search" placeholder="ابحث عن منتج أو علامة تجارية..." oninput="renderProducts()"></label>
  </div>
- <nav class="nav"><a class="active" href="#">الرئيسية</a><a href="#products" onclick="setCategory('نساء')">النساء</a><a href="#products" onclick="setCategory('رجال')">الرجال</a><a href="#products" onclick="setCategory('أطفال')">الأطفال</a><a href="#products">العروض</a><a href="#brands">أحدث المجموعات</a></nav>
+ <nav class="nav"><a class="active" href="./">الرئيسية</a><a href="?category=نساء#products" onclick="setCategory('نساء',this)">النساء</a><a href="?category=رجال#products" onclick="setCategory('رجال',this)">الرجال</a><a href="?category=أطفال#products" onclick="setCategory('أطفال',this)">الأطفال</a><a href="?category=العروض#products" onclick="setCategory('العروض',this)">العروض</a><a href="#brands">البراندات</a></nav>
 </header>
 <main>
 <section class="hero dark-editorial-hero orvana-studio-hero">
  <div class="dark-hero-scene studio-scene">
   <div class="studio-copy">
    <p class="studio-eyebrow">ORVANA COLLECTION</p>
-   <h1>Style Beyond<br>Seasons</h1>
-   <p class="studio-subtitle">Discover pieces that define your style.</p>
-   <button class="dark-shop-cta studio-cta" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+   <h1>أناقتك تبدأ من هنا<br>وتكمل كل موسم</h1>
+   <p class="studio-subtitle">اكتشف اختيارات ملابس تجمع بين الذوق والجودة والتنوع.</p>
+   <button class="dark-shop-cta studio-cta" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">تسوّق الآن</button>
   </div>
   <div class="mannequin-stage orbit-stage" aria-label="مجموعة ملابس تدور في عرض دائري">
    <div class="orbit-ring">
     <article class="orbit-card orbit-card-one"><span class="orbit-brand">ZARA</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=420&q=85" alt="ZARA fashion style"><small>CONTEMPORARY STYLE</small></article>
     <article class="orbit-card orbit-card-two"><span class="orbit-brand">MANGO</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=420&q=85" alt="MANGO fashion style"><small>MODERN ELEGANCE</small></article>
-    <article class="orbit-card orbit-card-three"><span class="orbit-brand">COS</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=420&q=85" alt="COS minimalist fashion"><small>MINIMAL WARDROBE</small></article>
+    <article class="orbit-card orbit-card-three"><span class="orbit-brand">COS</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=420&q=85" alt="COS minimalist fashion"><small>MINIMAL WARDROBE</small></article>
     <article class="orbit-card orbit-card-four"><span class="orbit-brand">MASSIMO<br>DUTTI</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=420&q=85" alt="Massimo Dutti fashion style"><small>TIMELESS COLLECTION</small></article>
    </div>
    <div class="orbit-floor"></div>
   </div>
  </div>
 </section>
-<section class="brands-wrap" id="brands"><h2 class="brands-title">BRANDS</h2><div class="brands"><button class="brand-chip" onclick="setBrand('ZARA')">ZARA</button><button class="brand-chip" onclick="setBrand('MANGO')">MANGO</button><button class="brand-chip" onclick="setBrand('NIKE')">NIKE</button><button class="brand-chip" onclick="setBrand('adidas')">adidas</button><button class="brand-chip" onclick="setBrand('PULL&BEAR')">PULL&BEAR</button><button class="brand-chip" onclick="setBrand('H&M')">H&amp;M</button><button class="brand-chip" onclick="setBrand('BERSHKA')">BERSHKA</button><button class="brand-chip" onclick="setBrand('')">كل البراندات</button></div></section>
-<section class="section" id="products"><div class="section-head"><h2>أحدث المنتجات</h2><small id="resultCount">تسوق من أشهر البراندات</small></div><div class="filters"><button class="filter active" onclick="setCategory('الكل',this)">الكل</button><button class="filter" onclick="setCategory('رجال',this)">رجالي</button><button class="filter" onclick="setCategory('نساء',this)">حريمي</button><button class="filter" onclick="setCategory('أطفال',this)">أطفال</button><button class="filter" onclick="setCategory('أحذية',this)">أحذية</button></div><div class="products" id="productGrid"></div></section>
+<section class="brands-wrap" id="brands"><h2 class="brands-title">البراندات</h2><div class="brands"><button class="brand-chip" onclick="setBrand('ZARA')">ZARA</button><button class="brand-chip" onclick="setBrand('MANGO')">MANGO</button><button class="brand-chip" onclick="setBrand('NIKE')">NIKE</button><button class="brand-chip" onclick="setBrand('adidas')">adidas</button><button class="brand-chip" onclick="setBrand('PULL&BEAR')">PULL&BEAR</button><button class="brand-chip" onclick="setBrand('H&M')">H&amp;M</button><button class="brand-chip" onclick="setBrand('BERSHKA')">BERSHKA</button><button class="brand-chip" onclick="setBrand('')">كل البراندات</button></div></section>
+<section class="section" id="products"><div class="section-head"><h2>أحدث المنتجات</h2><small id="resultCount">تسوق من أشهر البراندات</small></div><div class="filters"><button class="filter active" onclick="setCategory('الكل',this)">الكل</button><button class="filter" onclick="setCategory('رجال',this)">رجالي</button><button class="filter" onclick="setCategory('نساء',this)">حريمي</button><button class="filter" onclick="setCategory('أطفال',this)">أطفال</button><button class="filter" onclick="setCategory('أحذية',this)">أحذية</button><button class="filter" onclick="setCategory('العروض',this)">العروض</button></div><div class="products" id="productGrid"></div></section>
 <section class="benefits"><div class="benefit"><b>♧</b>جودة مضمونة<br>من كل براند</div><div class="benefit"><b>♧</b>شحن سريع<br>لكافة المناطق</div><div class="benefit"><b>♢</b>دفع آمن<br>ومتعدد الوسائل</div><div class="benefit"><b>☏</b>دعم فني<br>على مدار الساعة</div></section>
-<section class="join"><div><h2>انضم إلى ORVANA الآن</h2><p>واعرض متجرك على آلاف العملاء</p><button class="btn" style="margin-top:12px" onclick="openBrandApplication()">اشترك الآن　➤</button></div><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=80'" alt="مجموعة ملابس على شماعات"></section>
+<section class="join vendor-teaser"><div><h2>لديك براند ملابس؟</h2><p>قدّم طلب الانضمام من بوابة التجار المخصصة.</p><a class="btn" style="display:inline-block;margin-top:12px;text-decoration:none" href="vendor.html">بوابة التجار ←</a></div></section>
 </main>
-<footer><div>ⓕ　◎　▶</div><div class="brandmark"><strong>ORVANA</strong><small>One Platform. Endless Brands.</small></div><small>الشروط والأحكام　 |　 سياسة الخصوصية</small></footer>
-<div class="modal" id="productModal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><div class="modal-image"><model-viewer id="humanModel" src="https://cdn.mint.gg/owned-artifacts/66a66d41a30b6a5bd779dc4ee29fdd227531e837ae01ad8a8e3ba9b9f8fb3c6b" alt="موديل بشري ثلاثي الأبعاد" camera-controls auto-rotate rotation-per-second="12deg" touch-action="pan-y" shadow-intensity="0.7" exposure="1"></model-viewer><div class="model-tag">شخصية بشرية ثلاثية الأبعاد · اسحب للتدوير</div></div><div class="modal-info"><div class="vendor" id="modalBrand"></div><h2 id="modalTitle"></h2><p id="modalDesc">خامة مريحة وقصة عصرية، متوفرة بألوان ومقاسات متعددة.</p><div class="price" id="modalPrice"></div><h4>اختاري اللون</h4><div class="swatches" id="swatches"></div><h4>اختاري المقاس</h4><div class="sizes"><button class="size">S</button><button class="size active">M</button><button class="size">L</button><button class="size">XL</button></div><p class="model-note">معاينة تفاعلية أولية: اختيار اللون يحدّث لون القطعة في العرض. تجربة ارتداء ثلاثية الأبعاد كاملة ستُضاف باستخدام موديلات بشرية وملابس 3D متوافقة.</p><button class="btn" style="width:100%" id="modalAdd">أضف إلى السلة</button></div></div></div>
+<footer class="site-footer"><div class="footer-about"><div class="brandmark"><strong>ORVANA</strong><small>سوق واحد.. اختيارات بلا حدود</small></div><p>منصة تجمع براندات الملابس في مكان واحد، لتسهيل اكتشاف القطع ومقارنة الاختيارات والتسوّق.</p></div><div class="footer-links"><strong>تصفّح</strong><a href="#products">أحدث المنتجات</a><a href="#brands">البراندات</a><a href="vendor.html">بوابة التجار</a></div><div class="footer-links"><strong>خدمة العملاء</strong><span>الدفع عند الاستلام</span><span>الشحن: 50 جنيهًا للطلب</span><span>سيتم إضافة بيانات التواصل الرسمية بعد اعتمادها</span></div><div class="footer-links"><strong>تابعنا</strong><span>روابط التواصل الاجتماعي الرسمية قريبًا</span></div><small class="footer-copy">© ORVANA — جميع الحقوق محفوظة</small></footer>
+<div class="modal" id="productModal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><div class="modal-image"><img id="modelPreviewImage" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=85" alt="صورة المنتج المختار" style="width:100%;height:100%;min-height:520px;object-fit:cover;position:absolute;inset:0"><div class="model-tag">معاينة المنتج</div></div><div class="modal-info"><div class="vendor" id="modalBrand"></div><h2 id="modalTitle"></h2><p id="modalDesc">خامة مريحة وقصة عصرية، متوفرة بألوان ومقاسات متعددة.</p><div class="price" id="modalPrice"></div><h4>اختاري اللون</h4><div class="swatches" id="swatches"></div><h4>اختاري المقاس</h4><div class="sizes"><button class="size">S</button><button class="size active">M</button><button class="size">L</button><button class="size">XL</button></div><p class="model-note">تجربة تنسيق الملابس على المانيكان ثلاثي الأبعاد قيد التجهيز.</p><button class="btn" style="width:100%" id="modalAdd">أضف إلى السلة</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const products=[
@@ -568,11 +568,11 @@ const products=[
 {id:8,brand:'adidas',name:'طقم رياضي أطفال',cat:'أطفال',price:699,old:799,discount:'خصم 12%',img:'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=85',colors:['#252525','#7c8c75','#d4d0c8']}
 ];
 let category='الكل',brandFilter='',cart=0,current=null;
-function renderProducts(){const q=document.getElementById('search').value.trim().toLowerCase();const list=products.filter(p=>(category==='الكل'||p.cat===category)&&(!brandFilter||p.brand===brandFilter)&&(p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)));document.getElementById('resultCount').textContent=list.length+' منتجات';document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="product" onclick="openProduct('${p.id}')"><div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="discount">${p.discount}</span><button class="heart" onclick="event.stopPropagation();toast('تمت الإضافة للمفضلة')">♡</button></div><div class="product-info"><div class="vendor">${p.brand}</div><h3>${p.name}</h3><div class="price">${p.price.toLocaleString('en-US')} EGP <span class="old">${p.old.toLocaleString('en-US')} EGP</span></div><button class="add" onclick="event.stopPropagation();addCart()">🛒 أضف إلى السلة</button></div></article>`).join('')||'<p>لا توجد منتجات مطابقة حالياً.</p>'}
-function setCategory(c,el){category=c;brandFilter='';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.textContent.trim()===(c==='الكل'?'الكل':c)));renderProducts()}
+/* Product rendering is enhanced in the ORVANA storefront patch below. */
+function setCategory(c,el){category=c;brandFilter='';renderProducts()}
 function setBrand(b){brandFilter=b;category='الكل';document.querySelector('#products').scrollIntoView({behavior:'smooth'});renderProducts()}
-function openProduct(id){current=products.find(p=>String(p.id)===String(id));if(!current)return;document.getElementById('humanModel').cameraOrbit='0deg 75deg 2.8m';document.getElementById('modalBrand').textContent=current.brand;document.getElementById('modalTitle').textContent=current.name;document.getElementById('modalPrice').textContent=current.price.toLocaleString('en-US')+' EGP';document.getElementById('swatches').innerHTML=current.colors.map((c,i)=>`<button class="swatch ${i===0?'active':''}" style="background:${c}" aria-label="لون ${i+1}" onclick="chooseColor(this,'${c}')"></button>`).join('');document.getElementById('modalAdd').onclick=()=>{addCart();closeModal()};document.getElementById('productModal').classList.add('open')}
-function chooseColor(el,color){document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('modalDesc').textContent='اللون المختار: '+color+' — اختر المقاس المناسب. معاينة تبديل الملابس على جسم الشخصية ستكتمل عند إضافة ملفات الملابس ثلاثية الأبعاد.';toast('تم اختيار اللون')}
+function openProduct(id){current=products.find(p=>String(p.id)===String(id));if(!current)return;document.getElementById('modelPreviewImage').src=current.img||'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=85';document.getElementById('modalBrand').textContent=current.brand;document.getElementById('modalTitle').textContent=current.name;document.getElementById('modalPrice').textContent=current.price.toLocaleString('en-US')+' EGP';document.getElementById('modalDesc').textContent=current.description||'اختر اللون والمقاس المناسبين قبل إضافة المنتج إلى السلة.';document.getElementById('swatches').innerHTML=(current.colors||[]).map((color,i)=>`<button class="swatch ${i===0?'active':''}" style="background:${color}" aria-label="لون ${i+1}" onclick="chooseColor(this,'${color}')"></button>`).join('');document.getElementById('modalAdd').onclick=()=>{addCart();closeModal()};document.getElementById('productModal').classList.add('open')}
+function chooseColor(el,color){document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(current)current.selectedColor=color;document.getElementById('modalDesc').textContent='تم اختيار اللون. اختر المقاس المناسب.';toast('تم اختيار اللون')}
 function closeModal(){document.getElementById('productModal').classList.remove('open')}
 function addCart(){cart++;document.getElementById('cartCount').textContent=cart;toast('تمت إضافة المنتج إلى السلة')}
 function showCart(){toast(cart?'عدد المنتجات في السلة: '+cart:'السلة فارغة حالياً')}
@@ -590,7 +590,7 @@ async function loadLiveCatalog(){
       cat:p.audience==='men'?'رجال':p.audience==='women'?'نساء':p.audience==='kids'?'أطفال':p.category,
       price:Number(p.price),old:Number(p.compare_at_price||p.price),
       discount:p.compare_at_price&&Number(p.compare_at_price)>Number(p.price)?'عرض خاص':'',
-      img:Array.isArray(p.images)&&p.images.length?p.images[0]:'',
+      img:Array.isArray(p.images)&&p.images.length?p.images[0]:(products[0]?.img||''),description:p.description||'',
       colors:Array.isArray(p.colors)&&p.colors.length?p.colors:['#642b40','#cbb9e8','#263b2f'],
       sizes:p.sizes||[],stock:p.stock,slug:p.slug
     }));
@@ -786,5 +786,105 @@ body{background-color:var(--orv-unified-bg)!important}
 footer{background:var(--orv-unified-bg)!important;color:#292d32!important;border-top:1px solid rgba(41,45,50,.12)!important}
 @media(max-width:760px){.studio-scene{background:var(--orv-unified-bg)!important}}
 </style>
+
+
+<!-- ORVANA storefront quality patch -->
+<style id="orvana-storefront-quality">
+html,body{direction:rtl}
+body{font-family:Cairo,Arial,sans-serif}
+.studio-copy{direction:rtl;text-align:right}
+.studio-copy h1{font-family:Cairo,Arial,sans-serif!important;letter-spacing:0!important;line-height:1.5}
+.studio-cta{font-family:Cairo,Arial,sans-serif}
+.nav{direction:rtl}
+.nav a{white-space:nowrap}
+.iconbtn{font-size:0!important;display:inline-grid;place-items:center;width:36px;height:36px}
+.iconbtn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-trigger{font-size:0!important}
+.menu-trigger svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.benefit b{display:grid;place-items:center;height:34px}
+.benefit svg{width:25px;height:25px;stroke:var(--olive);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin:auto}
+.heart{font-size:0!important;display:grid;place-items:center}
+.heart svg{width:18px;height:18px;stroke:#292d32;fill:none;stroke-width:1.8}
+.product .add{font-family:Cairo,Arial,sans-serif}
+.model-image{min-height:520px}
+.model-image #modelPreviewImage{min-height:520px}
+.model-note{font-size:12px!important;background:#f0e9df!important;border:1px solid #ded1c2}
+.vendor-teaser{max-width:1360px;margin:0 auto 24px;padding:18px 24px!important;min-height:0}
+.vendor-teaser h2{font-size:20px!important}
+.site-footer{display:grid!important;grid-template-columns:1.4fr 1fr 1.2fr 1fr;align-items:start!important;gap:25px!important;padding:34px 5%!important}
+.site-footer .brandmark{align-items:flex-start!important}
+.site-footer .brandmark strong{font-size:30px!important}
+.site-footer p{max-width:330px;color:#49534d!important;font-size:12px;line-height:1.9}
+.footer-links{display:flex;flex-direction:column;gap:10px;font-size:12px}
+.footer-links strong{font-size:14px;margin-bottom:3px}
+.footer-links a{color:inherit;text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+.footer-copy{grid-column:1/-1;border-top:1px solid #292d3220;padding-top:14px;text-align:center}
+@media(max-width:760px){.site-footer{grid-template-columns:1fr 1fr!important;gap:20px!important;padding:25px 5%!important}.site-footer .footer-about{grid-column:1/-1}.footer-copy{grid-column:1/-1}}
+@media(max-width:430px){.site-footer{grid-template-columns:1fr!important}.site-footer .footer-about{grid-column:auto}}
+</style>
+<script>
+(function(){
+ const svg=(name)=>({
+  search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.8 2.2Z"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
+  shield:'<svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>',
+  truck:'<svg viewBox="0 0 24 24"><path d="M3 6h11v12H3zM14 10h4l3 3v5h-7"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>',
+  card:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 10h18"/></svg>',
+  support:'<svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M4 13h3v6H6a2 2 0 0 1-2-2v-4ZM20 13h-3v6h1a2 2 0 0 0 2-2v-4ZM17 20c-1 1-2.5 1.5-5 1.5"/></svg>'
+ })[name];
+ document.querySelectorAll('.head-actions .iconbtn[aria-label="البحث"]').forEach(b=>b.innerHTML=svg('search'));
+ document.querySelectorAll('.head-actions .iconbtn[aria-label="المفضلة"]').forEach(b=>b.innerHTML=svg('heart'));
+ document.querySelectorAll('.head-actions .iconbtn[aria-label="السلة"]').forEach(b=>b.innerHTML=svg('bag')+'<i class="count" id="cartCount">0</i>');
+ document.querySelectorAll('.menu-trigger').forEach(b=>b.innerHTML=svg('menu'));
+ const benefitIcons=['shield','truck','card','support'];
+ document.querySelectorAll('.benefit b').forEach((b,i)=>b.innerHTML=svg(benefitIcons[i]||'shield'));
+ const demoFallback=[
+  'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=85',
+  'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85',
+  'https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=700&q=85',
+  'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85',
+  'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85',
+  'https://images.unsplash.com/photo-1548624149-fc5cbb6e7d1b?auto=format&fit=crop&w=700&q=85',
+  'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85',
+  'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=85'
+ ];
+ const safe=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ window.renderProducts=function(){
+  const q=(document.getElementById('search')?.value||'').trim().toLowerCase();
+  const list=products.filter(p=>{
+   const matchesCategory=category==='الكل'||(category==='العروض'?(Number(p.old||0)>Number(p.price||0)||Boolean(p.discount)):p.cat===category);
+   return matchesCategory&&(!brandFilter||p.brand===brandFilter)&&((p.name||'').toLowerCase().includes(q)||(p.brand||'').toLowerCase().includes(q));
+  });
+  const count=document.getElementById('resultCount');if(count)count.textContent=list.length+' منتجات';
+  const grid=document.getElementById('productGrid');if(!grid)return;
+  grid.innerHTML=list.map((p,i)=>'<article class="product" onclick="openProduct(\''+safe(p.id)+'\')"><div class="product-img"><img src="'+safe(p.img||demoFallback[i%demoFallback.length])+'" alt="'+safe(p.name)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+demoFallback[i%demoFallback.length]+'\'"><span class="discount">'+safe(p.discount||'اختيار مميز')+'</span><button class="heart" aria-label="إضافة للمفضلة" onclick="event.stopPropagation();toast(\'تمت الإضافة للمفضلة\')">'+svg('heart')+'</button></div><div class="product-info"><div class="vendor">'+safe(p.brand)+'</div><h3>'+safe(p.name)+'</h3><div class="price">'+Number(p.price||0).toLocaleString('en-US')+' EGP <span class="old">'+(Number(p.old||0)>Number(p.price||0)?Number(p.old).toLocaleString('en-US')+' EGP':'')+'</span></div><button class="add" onclick="event.stopPropagation();addCart(\''+safe(p.id)+'\')">أضف إلى السلة</button></div></article>').join('')||'<p class="empty-state">لا توجد منتجات في هذا القسم حاليًا. جرّب قسمًا آخر أو ارجع لكل المنتجات.</p>';
+ };
+ window.setCategory=function(value,el){
+  category=value||'الكل';brandFilter='';
+  document.querySelectorAll('.filters .filter').forEach(b=>b.classList.toggle('active',b.textContent.trim()===category));
+  window.renderProducts();
+  if(location.hash!=='#products')history.replaceState(null,'', '?category='+encodeURIComponent(category)+'#products');
+ };
+ window.setBrand=function(value){brandFilter=value||'';category='الكل';window.renderProducts();document.querySelector('#products')?.scrollIntoView({behavior:'smooth'});};
+ window.openProduct=function(id){
+  current=products.find(p=>String(p.id)===String(id));if(!current)return;
+  const preview=document.getElementById('modelPreviewImage');if(preview)preview.src=current.img||demoFallback[0];
+  document.getElementById('modalBrand').textContent=current.brand||'';
+  document.getElementById('modalTitle').textContent=current.name||'';
+  document.getElementById('modalPrice').textContent=Number(current.price||0).toLocaleString('en-US')+' EGP';
+  document.getElementById('modalDesc').textContent=current.description||'اختر اللون والمقاس المناسبين قبل إضافة المنتج إلى السلة.';
+  document.getElementById('swatches').innerHTML=(current.colors||[]).map((color,i)=>'<button class="swatch '+(i===0?'active':'')+'" style="background:'+safe(color)+'" aria-label="اللون '+(i+1)+'" onclick="chooseColor(this,\''+safe(color)+'\')"></button>').join('');
+  document.getElementById('modalAdd').onclick=()=>{addCart(current.id);closeModal();};
+  document.getElementById('productModal').classList.add('open');
+ };
+ window.chooseColor=function(el,color){document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(current)current.selectedColor=color;document.getElementById('modalDesc').textContent='تم اختيار اللون. اختر المقاس المناسب.';};
+ const sizeButtons=document.querySelectorAll('.sizes .size');sizeButtons.forEach(b=>b.addEventListener('click',()=>{sizeButtons.forEach(x=>x.classList.remove('active'));b.classList.add('active');if(current)current.selectedSize=b.textContent.trim();}));
+ const params=new URLSearchParams(location.search);const requested=params.get('category');if(requested&&['نساء','رجال','أطفال','أحذية','العروض'].includes(requested))category=requested;
+ window.renderProducts();
+})();
+</script>
 
 </body></html>
