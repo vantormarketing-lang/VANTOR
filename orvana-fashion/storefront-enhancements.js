@@ -61,8 +61,18 @@
   window.addCart = (id) => {
     const p = products.find(x => String(x.id) === String(id ?? current?.id));
     if (!p) return;
-    const line = cartLines.find(x => String(x.id) === String(p.id));
-    if (line) line.quantity++; else cartLines.push({id:p.id, quantity:1, size:current?.selectedSize||"M", color:current?.selectedColor||(p.colors||[])[0]||""});
+    const size = current?.selectedSize || (Array.isArray(p.sizes) && p.sizes[0]) || "M";
+    const color = current?.selectedColor || (Array.isArray(p.colors) && p.colors[0]) || "";
+    const line = cartLines.find(x => String(x.id) === String(p.id) && String(x.size || "") === String(size) && String(x.color || "") === String(color));
+    if (line) {
+      if (Number(line.quantity) >= 10) {
+        if (typeof toast === "function") toast("الحد الأقصى 10 قطع من نفس المقاس واللون.");
+        return;
+      }
+      line.quantity = Number(line.quantity || 0) + 1;
+    } else {
+      cartLines.push({id:p.id, quantity:1, size, color});
+    }
     persist();
     if (typeof toast === "function") toast("تمت إضافة المنتج إلى السلة");
   };
@@ -70,8 +80,30 @@
   window.openBrandApplication = () => { location.href = "vendor.html"; };
   document.addEventListener("click", e => {
     const qty = e.target.closest("[data-qty]"), remove = e.target.closest("[data-remove]");
-    if (qty) { const x=cartLines.find(y=>String(y.id)===qty.dataset.id); if(x)x.quantity+=Number(qty.dataset.qty); cartLines=cartLines.filter(x=>x.quantity>0); persist(); renderCart(); }
-    if (remove) { cartLines=cartLines.filter(x=>String(x.id)!==remove.dataset.remove); persist(); renderCart(); }
+    if (qty) {
+      const index = Number(qty.dataset.line);
+      const line = Number.isInteger(index) ? cartLines[index] : null;
+      if (line) {
+        const next = Number(line.quantity || 1) + Number(qty.dataset.qty);
+        if (next > 10) {
+          if (typeof toast === "function") toast("الحد الأقصى 10 قطع من نفس المقاس واللون.");
+        } else if (next <= 0) {
+          cartLines.splice(index, 1);
+        } else {
+          line.quantity = next;
+        }
+        persist();
+        renderCart();
+      }
+    }
+    if (remove) {
+      const index = Number(remove.dataset.remove);
+      if (Number.isInteger(index) && index >= 0 && index < cartLines.length) {
+        cartLines.splice(index, 1);
+        persist();
+        renderCart();
+      }
+    }
   });
   $("#orvCheckout").addEventListener("submit", async e => {
     e.preventDefault();
