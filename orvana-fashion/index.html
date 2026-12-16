@@ -546,12 +546,6 @@ footer{background:#302820!important}
    </div>
    <div class="orbit-floor"></div>
   </div>
-  <div class="dark-category-row">
-   <button class="dark-category" onclick="setCategory('أحذية')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=85" alt="Accessories"><span>Accessories</span></button>
-   <button class="dark-category" onclick="setCategory('أطفال')"><img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=400&q=85" alt="Kids"><span>Kids</span></button>
-   <button class="dark-category" onclick="setCategory('نساء')"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=400&q=85" alt="Women"><span>Women</span></button>
-   <button class="dark-category" onclick="setCategory('رجال')"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=400&q=85" alt="Men"><span>Men</span></button>
-  </div>
  </div>
 </section>
 <section class="brands-wrap" id="brands"><h2 class="brands-title">BRANDS</h2><div class="brands"><button class="brand-chip" onclick="setBrand('ZARA')">ZARA</button><button class="brand-chip" onclick="setBrand('MANGO')">MANGO</button><button class="brand-chip" onclick="setBrand('NIKE')">NIKE</button><button class="brand-chip" onclick="setBrand('adidas')">adidas</button><button class="brand-chip" onclick="setBrand('PULL&BEAR')">PULL&BEAR</button><button class="brand-chip" onclick="setBrand('H&M')">H&amp;M</button><button class="brand-chip" onclick="setBrand('BERSHKA')">BERSHKA</button><button class="brand-chip" onclick="setBrand('')">كل البراندات</button></div></section>
@@ -641,6 +635,19 @@ button,.btn,.studio-cta,.nav a.active{background-color:#292d32!important}
 .price,.vendor{color:#292d32!important}
 @media(max-width:560px){.header .brandmark-main strong{font-size:34px!important;letter-spacing:.035em!important}}
 
+</style>
+
+<!-- REMOVE CATEGORY TILES AND LIFT BRANDS SECTION -->
+<style>
+.dark-category-row{display:none!important}
+.studio-scene{height:clamp(500px,58vw,710px)!important;min-height:500px!important}
+.orbit-stage{bottom:5%!important}
+.brands-wrap{margin-top:5px!important;margin-bottom:24px!important}
+@media(max-width:760px){
+ .studio-scene{height:510px!important;min-height:510px!important}
+ .orbit-stage{bottom:3%!important}
+ .brands-wrap{margin-top:3px!important}
+}
 </style>
 
 <!-- ORVANA GLASS BRAND + PRODUCT CARDS -->
