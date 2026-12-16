@@ -30,9 +30,22 @@ async function hmacKey(env) {
   return crypto.subtle.importKey("raw",enc.encode(env.SESSION_SECRET),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
 }
 export async function passwordHash(password,salt) {
-  const key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);
-  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:310000,hash:"SHA-256"},key,256);
-  return b64(bits);
+  let key;
+  try {
+    key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);
+  } catch(error) {
+    const failure=new Error("Password key import failed: "+(error?.name||"Error"));
+    failure.code="BOOTSTRAP_PASSWORD_IMPORT";
+    throw failure;
+  }
+  try {
+    const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:310000,hash:"SHA-256"},key,256);
+    return b64(bits);
+  } catch(error) {
+    const failure=new Error("PBKDF2 derivation failed: "+(error?.name||"Error"));
+    failure.code="BOOTSTRAP_PASSWORD_DERIVE";
+    throw failure;
+  }
 }
 export async function passwordMatches(password,salt,expected) {
   const actual=await passwordHash(password,salt);
