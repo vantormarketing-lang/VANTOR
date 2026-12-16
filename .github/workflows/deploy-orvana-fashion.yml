@@ -47,8 +47,8 @@ jobs:
           ]
           for html_file in html_files:
               source = html_file.read_text(encoding="utf-8")
-              for number, match in enumerate(re.finditer(r"<script\\b([^>]*)>(.*?)</script>", source, re.I | re.S)):
-                  if re.search(r"\\bsrc\\s*=", match.group(1), re.I):
+              for number, match in enumerate(re.finditer(r"<script\b([^>]*)>(.*?)</script>", source, re.I | re.S)):
+                  if re.search(r"\bsrc\s*=", match.group(1), re.I):
                       continue
                   code = match.group(2)
                   if not code.strip():
