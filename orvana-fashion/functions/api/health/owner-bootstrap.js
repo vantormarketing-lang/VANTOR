@@ -1,9 +1,23 @@
-import {database,json,passwordHash} from "../../_lib/db.js";
+import {database,json} from "../../_lib/db.js";
 
-const BUILD="3bf41e8b091670a30a344db6fad1a95b8902d92d";
+const BUILD="orvana-pbkdf2-diagnostic-v2";
+const enc=new TextEncoder();
+
+async function testPbkdf2(iterations,saltMode) {
+  const key=await crypto.subtle.importKey("raw",enc.encode("ORVANA_DIAGNOSTIC_ONLY"),{name:"PBKDF2"},false,["deriveBits"]);
+  const saltText="orvana-diagnostic-salt-0123456789";
+  const salt=saltMode==="bytes"?enc.encode(saltText):enc.encode(saltText);
+  const started=Date.now();
+  try {
+    const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations,hash:"SHA-256"},key,256);
+    return {status:bits.byteLength===32?"passed":"wrong_output",elapsed_ms:Date.now()-started};
+  } catch(error) {
+    return {status:"failed",error_name:String(error?.name||"Error"),error_message:String(error?.message||"").slice(0,180),elapsed_ms:Date.now()-started};
+  }
+}
 
 export async function onRequestGet({env}) {
-  const result={ok:true,build:BUILD,database:"not_tested",crypto:"not_tested",session_secret:"not_tested"};
+  const result={ok:true,build:BUILD,database:"not_tested",crypto_tests:{},session_secret:"not_tested"};
   try {
     if(!env.DATABASE_URL) throw new Error("DATABASE_URL_MISSING");
     const sql=database(env);
@@ -16,15 +30,18 @@ export async function onRequestGet({env}) {
   }
 
   try {
-    const salt=crypto.randomUUID()+crypto.randomUUID();
-    const hash=await passwordHash("ORVANA_DIAGNOSTIC_ONLY",salt);
-    result.crypto=hash.length===43?"pbkdf2_passed":"unexpected_hash_length";
+    await crypto.subtle.importKey("raw",enc.encode("ORVANA_DIAGNOSTIC_ONLY"),{name:"PBKDF2"},false,["deriveBits"]);
+    result.crypto_tests.import_key="passed";
   } catch(error) {
     result.ok=false;
-    result.crypto="failed";
-    result.crypto_error=String(error?.code||error?.name||"CRYPTO_CHECK_FAILED");
+    result.crypto_tests.import_key={status:"failed",error_name:String(error?.name||"Error"),error_message:String(error?.message||"").slice(0,180)};
   }
 
+  for (const iterations of [1,1000,100000,310000]) {
+    result.crypto_tests["iterations_"+iterations]=await testPbkdf2(iterations,"bytes");
+  }
+  result.crypto=result.crypto_tests.iterations_310000?.status==="passed"?"pbkdf2_passed":"failed";
+  if(result.crypto==="failed") result.ok=false;
   result.session_secret=env.SESSION_SECRET && String(env.SESSION_SECRET).length>=32?"configured":"missing_or_short";
   return json(result,200,{"cache-control":"no-store"});
 }
