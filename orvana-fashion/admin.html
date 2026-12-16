@@ -54,4 +54,18 @@ $("#productForm").onsubmit=async e=>{e.preventDefault();const d=Object.fromEntri
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-brand]");const p=e.target.closest("[data-product]");if(!b&&!p)return;if(!confirm("متأكد من حذف العنصر؟"))return;try{await api(b?"/api/admin/brands?id="+b.dataset.brand:"/api/admin/products?id="+p.dataset.product,{method:"DELETE"});await loadAll()}catch(x){alert(x.message)}});
 $("#refreshBtn").onclick=()=>loadAll().catch(e=>alert(e.message));$("#logoutBtn").onclick=()=>{key="";$("#adminKey").value="";$("#dashboard").classList.add("hidden");$("#loginPanel").classList.remove("hidden")};
 </script>
+
+<!-- ORVANA TYPE SYSTEM COLORWAY 10 -->
+<style>
+
+/* ORVANA approved bold sans typography + charcoal/silver colorway */
+:root{--ink:#292d32;--muted:#667078;--line:#d8dde0;--olive:#292d32;--burgundy:#292d32}
+body,body *:not(svg):not(path){font-family:Cairo,Arial,Helvetica,sans-serif!important}
+body{color:#292d32!important}
+h1,h2,h3,h4,h5,h6,button,a,label,.badge,.item strong{font-weight:700!important}
+p,.hint,.item small{font-weight:600!important}
+.logo{font-family:Arial,Helvetica,sans-serif!important;font-size:34px!important;font-weight:800!important;letter-spacing:.045em!important;color:transparent!important;background:linear-gradient(112deg,#292d32 0%,#c8d0d5 48%,#292d32 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.logo::first-letter{font-size:1.12em!important;font-weight:900!important}
+
+</style>
 </body></html>
