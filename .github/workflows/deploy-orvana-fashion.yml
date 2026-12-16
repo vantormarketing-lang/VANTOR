@@ -1,6 +1,10 @@
 name: Deploy ORVANA Fashion to Cloudflare Pages
 # ORVANA storefront refresh: final distinct brand imagery and catalog startup correction
 
+concurrency:
+  group: orvana-fashion-production
+  cancel-in-progress: true
+
 on:
   push:
     branches:
@@ -27,14 +31,36 @@ jobs:
       - name: Install site dependencies for Pages Functions
         run: npm --prefix ./orvana-fashion install --no-audit --no-fund
 
+      - name: Validate JavaScript syntax
+        run: |
+          node --check ./orvana-fashion/storefront-enhancements.js
+          find ./orvana-fashion/functions -name '*.js' -print0 | xargs -0 -n1 node --check
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+          html_files = [
+              Path("orvana-fashion/index.html"),
+              Path("orvana-fashion/admin.html"),
+              Path("orvana-fashion/brand.html"),
+              Path("orvana-fashion/vendor.html"),
+          ]
+          for html_file in html_files:
+              source = html_file.read_text(encoding="utf-8")
+              for number, match in enumerate(re.finditer(r"<script\\b([^>]*)>(.*?)</script>", source, re.I | re.S)):
+                  if re.search(r"\\bsrc\\s*=", match.group(1), re.I):
+                      continue
+                  code = match.group(2)
+                  if not code.strip():
+                      continue
+                  check_file = Path("/tmp") / f"orvana-{html_file.stem}-{number}.js"
+                  check_file.write_text(code, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(check_file)], check=True)
+          print("All inline and external JavaScript syntax checks passed.")
+          PY
+
       - name: Install Wrangler
         run: npm install --global wrangler
-
-      - name: Create Pages project if needed
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: wrangler pages project create orvana-fashion --production-branch=clothing-marketplace || true
 
       - name: Deploy site
         env:
