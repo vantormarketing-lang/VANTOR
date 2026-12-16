@@ -177,6 +177,79 @@
   .header .search span{font-size:15px!important;flex-shrink:0}
   .header .nav{padding:0 12px 10px!important;gap:17px!important;font-size:11px!important}
 }
+
+/* Approved ORVANA editorial homepage direction */
+:root{--cream:#f4eee6;--paper:#fbf7f1;--olive:#66533f;--olive2:#49392d;--ink:#30271f;--muted:#8b7d70;--line:#e4d9cc;--lavender:#d9cbbd;--lavender-soft:#eee5dc;--lavender-ink:#766454;--rose:#eadfd4;--shadow:0 10px 28px #51433210}
+body{background:#f4eee6;color:#30271f}
+.header{background:#f7f1e9f2;border-bottom:1px solid #e6dbcf}
+.header .headmain{max-width:1500px;min-height:65px;padding:0 3.2%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.header .head-actions{position:static;grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:13px}
+.header .brandmark-main{position:static;grid-column:2;grid-row:1;justify-self:center;transform:none;padding:0}
+.header .brandmark-main strong{font:600 30px/1 'Playfair Display',Georgia,serif!important;letter-spacing:-1.4px!important;color:#35271f!important;-webkit-text-fill-color:#35271f!important;text-shadow:none!important}
+.header .brandmark-main .logo-o{color:#35271f!important}
+.header .brandmark-main .logo-o:after{display:none}
+.header .brandmark-main .logo-gold{color:#35271f!important;-webkit-text-fill-color:#35271f!important}
+.header .search{position:static;grid-column:1;grid-row:1;justify-self:start;width:190px;max-width:190px;margin:0;padding:6px 10px;background:#fffaf5;border-color:#e7dccc}
+.header .search input{font-size:10px}
+.header .nav{padding:0 12px 12px;gap:28px;font-size:12px}
+.header .nav a.active{background:transparent;color:#5d4938;border-bottom:1px solid #9c8268;border-radius:0;padding:4px 2px}
+.header .iconbtn{color:#493a2e;font-size:21px}
+.topbar{background:#5b4938}
+.orvana-editorial-hero{max-width:1500px;padding:0 3.2%;margin:0 auto}
+.editorial-hero{height:clamp(300px,37vw,475px);min-height:300px;display:grid;grid-template-columns:43% 57%;direction:ltr;overflow:hidden;background:#e9dfd3;border-radius:3px}
+.editorial-copy{direction:ltr;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:38px clamp(24px,4vw,62px);background:linear-gradient(110deg,#eee4d8,#e8ddd0)}
+.editorial-kicker{font:10px 'Playfair Display',serif;letter-spacing:.24em;color:#8b7560;margin:0 0 16px}
+.editorial-copy h1{font:500 clamp(35px,4.3vw,62px)/1.04 'Playfair Display',Georgia,serif;letter-spacing:-1.5px;color:#30241c;margin:0 0 15px}
+.editorial-subtitle{font:12px/1.8 Cairo,Arial,sans-serif;color:#6e5e50;margin:0 0 21px;max-width:270px}
+.editorial-cta{background:#4b392b;color:#fff8ef;border-radius:30px;padding:9px 23px;font:11px Cairo,Arial,sans-serif;box-shadow:none}
+.editorial-cta:hover{background:#2f261f}
+.editorial-image{background-image:url('https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1600&q=90');background-size:cover;background-position:center 48%;min-width:0}
+.editorial-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 25px}
+.editorial-category{position:relative;height:clamp(80px,10vw,126px);overflow:hidden;border-radius:5px;padding:0;background:#d7c7b6}
+.editorial-category img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78);transition:transform .35s}
+.editorial-category:hover img{transform:scale(1.05)}
+.editorial-category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#21180f80,transparent 70%)}
+.editorial-category span{position:absolute;z-index:1;bottom:8px;left:0;right:0;text-align:center;color:#fff;font:500 16px 'Playfair Display',Georgia,serif;text-shadow:0 1px 5px #21180f99}
+.brands-wrap{margin-top:24px}
+.brands-title{background:none;color:#554333;-webkit-text-fill-color:#554333;text-shadow:none;font-size:25px;letter-spacing:.18em}
+.brand-chip{background:#faf6f0;border-color:#e4d8ca;color:#514131}
+.brand-chip:hover,.brand-chip.selected{background:#5b4938;color:#fff}
+.filter.active,.btn,.add{background:#5b4938}
+.filter.active{border-color:#5b4938}
+.benefits{background:#ebe1d6}
+.join{background:linear-gradient(100deg,#e8dbcd,#f3ebe2)}
+footer{background:#4b3b2e}
+@media(max-width:700px){
+ .header .headmain{min-height:60px;grid-template-columns:1fr auto 1fr;padding:7px 12px;gap:5px}
+ .header .search{grid-column:1;grid-row:1;width:34px;max-width:34px;padding:6px 8px;border:0;background:transparent;overflow:hidden;justify-self:start}
+ .header .search input{display:none}
+ .header .search span{font-size:19px}
+ .header .brandmark-main{grid-column:2;grid-row:1}
+ .header .brandmark-main strong{font-size:26px!important}
+ .header .head-actions{grid-column:3;grid-row:1;gap:6px}
+ .header .iconbtn{font-size:18px;padding:2px}
+ .header .nav{padding:0 12px 9px;gap:18px;font-size:11px}
+ .orvana-editorial-hero{padding:0 10px}
+ .editorial-hero{height:auto;min-height:0;grid-template-columns:43% 57%;border-radius:3px}
+ .editorial-copy{padding:20px 12px;min-height:190px}
+ .editorial-kicker{font-size:8px;letter-spacing:.12em;margin-bottom:10px}
+ .editorial-copy h1{font-size:clamp(22px,6vw,31px);line-height:1.06;letter-spacing:-.8px;margin-bottom:9px}
+ .editorial-subtitle{font-size:9px;line-height:1.6;margin-bottom:12px}
+ .editorial-cta{font-size:9px;padding:7px 15px}
+ .editorial-image{min-height:190px;background-position:center}
+ .editorial-categories{gap:6px;margin:8px 0 19px}
+ .editorial-category{height:78px}
+ .editorial-category span{font-size:12px;bottom:5px}
+ .brands-wrap{padding:0 12px}
+}
+@media(max-width:380px){
+ .editorial-copy{padding:15px 9px;min-height:174px}
+ .editorial-copy h1{font-size:22px}
+ .editorial-image{min-height:174px}
+ .editorial-category{height:68px}
+ .editorial-category span{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -189,7 +262,23 @@
  <nav class="nav"><a class="active" href="#">الرئيسية</a><a href="#products" onclick="setCategory('نساء')">النساء</a><a href="#products" onclick="setCategory('رجال')">الرجال</a><a href="#products" onclick="setCategory('أطفال')">الأطفال</a><a href="#products">العروض</a><a href="#brands">أحدث المجموعات</a></nav>
 </header>
 <main>
-<section class="hero"><div class="hero-box"><div class="hero-photo"></div><div class="hero-copy"><h1>كل البراندات<br>في مكان واحد</h1><p>اكتشف عالم الموضة على منصة أورفانا</p><button class="btn" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">تسوق الآن　←</button></div></div></section>
+<section class="hero orvana-editorial-hero">
+ <div class="editorial-hero">
+  <div class="editorial-copy">
+   <p class="editorial-kicker">ORVANA COLLECTION</p>
+   <h1>Simple Style<br>Big Impact</h1>
+   <p class="editorial-subtitle">Discover timeless pieces made for your everyday style.</p>
+   <button class="editorial-cta" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+  </div>
+  <div class="editorial-image" role="img" aria-label="مجموعة ملابس أنيقة على شماعات في مساحة هادئة"></div>
+ </div>
+ <div class="editorial-categories">
+  <button class="editorial-category" onclick="setCategory('رجال')"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=500&q=85" alt="Men"><span>Men</span></button>
+  <button class="editorial-category" onclick="setCategory('نساء')"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=500&q=85" alt="Women"><span>Women</span></button>
+  <button class="editorial-category" onclick="setCategory('أطفال')"><img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=500&q=85" alt="Kids"><span>Kids</span></button>
+  <button class="editorial-category" onclick="setCategory('أحذية')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=85" alt="Accessories"><span>Accessories</span></button>
+ </div>
+</section>
 <section class="brands-wrap" id="brands"><h2 class="brands-title">BRANDS</h2><div class="brands"><button class="brand-chip" onclick="setBrand('ZARA')">ZARA</button><button class="brand-chip" onclick="setBrand('MANGO')">MANGO</button><button class="brand-chip" onclick="setBrand('NIKE')">NIKE</button><button class="brand-chip" onclick="setBrand('adidas')">adidas</button><button class="brand-chip" onclick="setBrand('PULL&BEAR')">PULL&BEAR</button><button class="brand-chip" onclick="setBrand('H&M')">H&amp;M</button><button class="brand-chip" onclick="setBrand('BERSHKA')">BERSHKA</button><button class="brand-chip" onclick="setBrand('')">كل البراندات</button></div></section>
 <section class="section" id="products"><div class="section-head"><h2>أحدث المنتجات</h2><small id="resultCount">تسوق من أشهر البراندات</small></div><div class="filters"><button class="filter active" onclick="setCategory('الكل',this)">الكل</button><button class="filter" onclick="setCategory('رجال',this)">رجالي</button><button class="filter" onclick="setCategory('نساء',this)">حريمي</button><button class="filter" onclick="setCategory('أطفال',this)">أطفال</button><button class="filter" onclick="setCategory('أحذية',this)">أحذية</button></div><div class="products" id="productGrid"></div></section>
 <section class="benefits"><div class="benefit"><b>♧</b>جودة مضمونة<br>من كل براند</div><div class="benefit"><b>♧</b>شحن سريع<br>لكافة المناطق</div><div class="benefit"><b>♢</b>دفع آمن<br>ومتعدد الوسائل</div><div class="benefit"><b>☏</b>دعم فني<br>على مدار الساعة</div></section>
