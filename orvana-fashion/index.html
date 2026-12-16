@@ -470,6 +470,18 @@ footer{background:#302820!important}
 }
 @media(prefers-reduced-motion:reduce){.orbit-ring{animation:none}}
 
+
+/* Brand-name orbit cards: same studio background, no photos or card panels */
+.orbit-card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:visible}
+.orbit-card img{display:none!important}
+.orbit-card span.orbit-brand{position:static!important;display:block;width:100%;padding:0!important;background:none!important;color:#49372f!important;font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(26px,3.2vw,42px)!important;line-height:1.02!important;font-weight:600!important;letter-spacing:-1.8px!important;text-align:center!important;text-shadow:none!important}
+.orbit-card small{display:block;color:#8a705e;font:9px Arial,sans-serif;letter-spacing:.2em;text-align:center}
+@media(max-width:760px){
+ .orbit-card{gap:8px}
+ .orbit-card span.orbit-brand{font-size:clamp(21px,5vw,30px)!important;letter-spacing:-1px!important}
+ .orbit-card small{font-size:7px;letter-spacing:.12em}
+}
+
 </style>
 </head>
 <body>
@@ -497,10 +509,10 @@ footer{background:#302820!important}
   </div>
   <div class="mannequin-stage orbit-stage" aria-label="مجموعة ملابس تدور في عرض دائري">
    <div class="orbit-ring">
-    <article class="orbit-card orbit-card-one"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=90" alt="جاكيت أنيق"><span>Outerwear</span></article>
-    <article class="orbit-card orbit-card-two"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=90" alt="قميص كلاسيكي"><span>Essentials</span></article>
-    <article class="orbit-card orbit-card-three"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=90" alt="جينز"><span>Denim</span></article>
-    <article class="orbit-card orbit-card-four"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=90" alt="حذاء أنيق"><span>Accessories</span></article>
+    <article class="orbit-card orbit-card-one"><span class="orbit-brand">ZARA</span><small>CONTEMPORARY STYLE</small></article>
+    <article class="orbit-card orbit-card-two"><span class="orbit-brand">MANGO</span><small>MODERN ELEGANCE</small></article>
+    <article class="orbit-card orbit-card-three"><span class="orbit-brand">COS</span><small>MINIMAL WARDROBE</small></article>
+    <article class="orbit-card orbit-card-four"><span class="orbit-brand">MASSIMO<br>DUTTI</span><small>TIMELESS COLLECTION</small></article>
    </div>
    <div class="orbit-floor"></div>
   </div>
