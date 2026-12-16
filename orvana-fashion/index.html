@@ -585,12 +585,36 @@ async function loadLiveCatalog(){
       colors:Array.isArray(p.colors)&&p.colors.length?p.colors:['#642b40','#cbb9e8','#263b2f'],
       sizes:p.sizes||[],stock:p.stock,slug:p.slug
     }));
-    if(live.length){products.splice(0,products.length,...live);const requestedBrand=new URLSearchParams(location.search).get('brand');const selectedBrand=payload.brands?.find(b=>b.slug===requestedBrand);if(selectedBrand){brandFilter=selectedBrand.name;category='الكل';}renderProducts();
-      const strip=document.querySelector('.brands');
-      if(strip&&Array.isArray(payload.brands)){strip.innerHTML='';payload.brands.forEach(brand=>{const btn=document.createElement('button');btn.className='brand-chip';btn.textContent=brand.name;btn.addEventListener('click',()=>location.href='/?brand='+encodeURIComponent(brand.slug)+'#products');strip.appendChild(btn);});const all=document.createElement('button');all.className='brand-chip';all.textContent='كل البراندات';all.addEventListener('click',()=>{brandFilter='';category='الكل';renderProducts();document.querySelector('#products').scrollIntoView({behavior:'smooth'});});strip.appendChild(all);}
-      const target=new URLSearchParams(location.search).get('product');if(target)openProduct(target);
+    products.splice(0,products.length,...live);
+    window.syncCartToCatalog?.();
+    const requestedBrand=new URLSearchParams(location.search).get('brand');
+    const selectedBrand=payload.brands?.find(b=>b.slug===requestedBrand);
+    if(selectedBrand){brandFilter=selectedBrand.name;category='الكل';}
+    renderProducts();
+    const strip=document.querySelector('.brands');
+    if(strip&&Array.isArray(payload.brands)){
+      strip.innerHTML='';
+      payload.brands.forEach(brand=>{
+        const btn=document.createElement('button');
+        btn.className='brand-chip';
+        btn.textContent=brand.name;
+        btn.addEventListener('click',()=>location.href='/?brand='+encodeURIComponent(brand.slug)+'#products');
+        strip.appendChild(btn);
+      });
+      const all=document.createElement('button');
+      all.className='brand-chip';
+      all.textContent='كل البراندات';
+      all.addEventListener('click',()=>{
+        brandFilter='';
+        category='الكل';
+        renderProducts();
+        document.querySelector('#products').scrollIntoView({behavior:'smooth'});
+      });
+      strip.appendChild(all);
     }
-  }catch(error){console.info('Demo products remain visible until the live API is configured.');}
+    const target=new URLSearchParams(location.search).get('product');
+    if(target)openProduct(target);
+  }catch(error){console.info('Live catalog could not be loaded; the storefront remains empty until products are available.');}
 }
 loadLiveCatalog();
 </script>
