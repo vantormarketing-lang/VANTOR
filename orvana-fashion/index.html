@@ -533,7 +533,8 @@ footer{background:#302820!important}
  <div class="dark-hero-scene studio-scene">
   <div class="studio-copy">
    <p class="studio-eyebrow">ORVANA COLLECTION</p>
-   <h1>أناقتك تبدأ من هنا<br>وتكمل كل موسم</h1>
+   <h1 class="orvana-hero-title">Style Beyond Seasons</h1>
+   <div class="orvana-hero-words" aria-label="Curated, Modern, Timeless"><button type="button" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">CURATED</button><i></i><button type="button" onclick="document.querySelector('#brands').scrollIntoView({behavior:'smooth'})">MODERN</button><i></i><button type="button" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">TIMELESS</button></div>
    <p class="studio-subtitle">اكتشف اختيارات ملابس تجمع بين الذوق والجودة والتنوع.</p>
    <button class="dark-shop-cta studio-cta" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">تسوّق الآن</button>
   </div>
@@ -887,4 +888,22 @@ body{font-family:Cairo,Arial,sans-serif}
 })();
 </script>
 
+
+<style id="orvana-hero-title-refresh">
+.studio-copy{direction:ltr!important;text-align:left!important;left:6%!important;right:auto!important;max-width:46%!important}
+.studio-copy .orvana-hero-title{font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(34px,4.15vw,55px)!important;line-height:1.12!important;font-weight:500!important;letter-spacing:-1.6px!important;color:#29231f!important;direction:ltr!important;text-align:left!important;white-space:normal!important;margin:0 0 19px!important;max-width:100%!important}
+.orvana-hero-words{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:0 0 18px;direction:ltr}
+.orvana-hero-words button{border:1px solid #ffffffc9!important;border-radius:999px!important;padding:8px 13px!important;background:#fffaf04f!important;color:#4b4035!important;font:700 9px/1 Arial,sans-serif!important;letter-spacing:1.7px!important;box-shadow:0 0 9px #fff8,0 0 17px #cbb69755,inset 0 0 8px #ffffff75!important;backdrop-filter:blur(8px);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.orvana-hero-words button:hover{transform:translateY(-2px);box-shadow:0 0 12px #fff,0 0 23px #bba17c99!important}
+.orvana-hero-words i{width:4px;height:4px;border-radius:50%;background:#b79a70;box-shadow:0 0 6px 2px #c7a779,0 0 12px #fff;flex:0 0 4px}
+.studio-copy .studio-subtitle{direction:rtl;text-align:left;font-family:Cairo,Arial,sans-serif!important;max-width:370px!important}
+@media(max-width:760px){
+ .studio-copy{left:5%!important;right:5%!important;top:11%!important;max-width:90%!important;text-align:center!important}
+ .studio-copy .orvana-hero-title{font-size:clamp(30px,7vw,42px)!important;letter-spacing:-1px!important;text-align:center!important;margin-bottom:13px!important}
+ .orvana-hero-words{justify-content:center;gap:8px;margin-bottom:12px}
+ .orvana-hero-words button{font-size:8px!important;padding:7px 10px!important}
+ .studio-copy .studio-subtitle{text-align:center;margin:0 auto 15px!important;font-size:12px!important}
+ .studio-copy .studio-cta{margin-inline:auto}
+}
+</style>
 </body></html>
