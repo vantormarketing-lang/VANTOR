@@ -29,3 +29,5 @@ export function slugify(value) {
   return String(value || "").trim().toLowerCase()
     .replace(/[^a-z0-9\u0600-\u06ff]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 }
+
+export async function requireAdmin(request,env){return Boolean(await requirePlatformAdmin(request,env));}

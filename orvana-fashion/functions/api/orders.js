@@ -89,8 +89,8 @@ export async function onRequestPost({ request, env }) {
       ),
       inserted_items AS (
         INSERT INTO public.order_items
-          (order_id, product_id, brand_name, product_name, unit_price, quantity, selected_size, selected_color)
-        SELECT (SELECT id FROM new_order), vp.id, vp.brand_name, vp.name,
+          (order_id, product_id, brand_id, brand_name, product_name, unit_price, quantity, selected_size, selected_color)
+        SELECT (SELECT id FROM new_order), vp.id, (SELECT p.brand_id FROM public.products p WHERE p.id=vp.id), vp.brand_name, vp.name,
                vp.price, r.quantity, r.selected_size, r.selected_color
         FROM requested r
         JOIN valid_products vp ON vp.id = r.product_id
