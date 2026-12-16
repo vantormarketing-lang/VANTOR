@@ -1,6 +1,9 @@
 import {database,json,body,passwordHash,createSession,sessionCookie} from "../../_lib/db.js";
 
-export async function onRequestPost({request,env}) {
+export async function onRequest({request,env}) {
+  if (request.method !== "POST") {
+    return json({ok:false,message:"هذه العملية تقبل POST فقط."},405,{"allow":"POST"});
+  }
   try {
     const d=await body(request);
     const email=String(d?.email||"").trim().toLowerCase();
