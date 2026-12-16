@@ -76,6 +76,12 @@
     persist();
     if (typeof toast === "function") toast("تمت إضافة المنتج إلى السلة");
   };
+  window.syncCartToCatalog = () => {
+    const valid = new Set(products.map(product => String(product.id)));
+    cartLines = cartLines.filter(line => valid.has(String(line.id)) && Number(line.quantity) > 0)
+      .map(line => ({...line, quantity:Math.min(10, Math.max(1, Math.floor(Number(line.quantity) || 1)))}));
+    persist();
+  };
   window.showCart = () => { renderCart(); cartModal.classList.add("open"); };
   window.openBrandApplication = () => { location.href = "vendor.html"; };
   document.addEventListener("click", e => {
