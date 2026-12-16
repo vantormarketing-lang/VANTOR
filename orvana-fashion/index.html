@@ -540,10 +540,10 @@ footer{background:#302820!important}
   </div>
   <div class="mannequin-stage orbit-stage" aria-label="مجموعة ملابس تدور في عرض دائري">
    <div class="orbit-ring">
-    <article class="orbit-card orbit-card-one"><span class="orbit-brand">ZARA</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=420&q=85" alt="ZARA fashion style"><small>CONTEMPORARY STYLE</small></article>
-    <article class="orbit-card orbit-card-two"><span class="orbit-brand">MANGO</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=420&q=85" alt="MANGO fashion style"><small>MODERN ELEGANCE</small></article>
-    <article class="orbit-card orbit-card-three"><span class="orbit-brand">COS</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=420&q=85" alt="COS minimalist fashion"><small>MINIMAL WARDROBE</small></article>
-    <article class="orbit-card orbit-card-four"><span class="orbit-brand">MASSIMO<br>DUTTI</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=420&q=85" alt="Massimo Dutti fashion style"><small>TIMELESS COLLECTION</small></article>
+    <article class="orbit-card orbit-card-one"><span class="orbit-brand">ZARA</span><img class="orbit-photo" src="/assets/orvana-model-01.png" alt="Fashion model in tailored neutral outfit" fetchpriority="high"><small>CONTEMPORARY STYLE</small></article>
+    <article class="orbit-card orbit-card-two"><span class="orbit-brand">MANGO</span><img class="orbit-photo" src="/assets/orvana-model-02.png" alt="Fashion model in charcoal modern outfit"><small>MODERN ELEGANCE</small></article>
+    <article class="orbit-card orbit-card-three"><span class="orbit-brand">COS</span><img class="orbit-photo" src="/assets/orvana-model-03.png" alt="Fashion model in minimalist contemporary outfit"><small>MINIMAL WARDROBE</small></article>
+    <article class="orbit-card orbit-card-four"><span class="orbit-brand">MASSIMO<br>DUTTI</span><img class="orbit-photo" src="/assets/orvana-model-04.png" alt="Fashion model in ivory and taupe tailored outfit"><small>TIMELESS COLLECTION</small></article>
    </div>
    <div class="orbit-floor"></div>
   </div>
@@ -980,4 +980,59 @@ body{font-family:Cairo,Arial,sans-serif}
 }
 @media(prefers-reduced-motion:reduce){.orbit-ring{animation:none!important}}
 </style>
+
+<style id="orvana-transparent-fashion-models">
+.orbit-stage{isolation:isolate!important}
+.orbit-ring{width:250px!important;height:300px!important}
+.orbit-card{
+ width:190px!important;height:286px!important;overflow:visible!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:4px!important;
+ backface-visibility:hidden!important;
+}
+.orbit-card img.orbit-photo{
+ display:block!important;position:relative!important;inset:auto!important;
+ width:clamp(130px,15vw,190px)!important;height:clamp(190px,22vw,250px)!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;opacity:1!important;filter:drop-shadow(0 12px 15px rgba(65,49,36,.16))!important;
+ order:1!important;
+}
+.orbit-card span.orbit-brand{
+ position:static!important;display:block!important;width:auto!important;
+ padding:0!important;margin:0!important;background:none!important;
+ color:#292d32!important;-webkit-text-fill-color:#292d32!important;
+ font:800 clamp(17px,1.7vw,22px)/1 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.06em!important;text-align:center!important;text-shadow:none!important;
+ order:2!important;
+}
+.orbit-card small{order:3!important;color:#68716b!important;font:700 8px Arial,sans-serif!important;letter-spacing:.14em!important}
+.orbit-card-one{transform:translate(-50%,-50%) rotateY(0deg) translateZ(178px)!important}
+.orbit-card-two{transform:translate(-50%,-50%) rotateY(90deg) translateZ(178px)!important}
+.orbit-card-three{transform:translate(-50%,-50%) rotateY(180deg) translateZ(178px)!important}
+.orbit-card-four{transform:translate(-50%,-50%) rotateY(270deg) translateZ(178px)!important}
+@media(max-width:760px){
+ .orbit-stage{height:270px!important;min-height:270px!important;margin:20px auto 0!important;perspective:850px!important}
+ .orbit-ring{width:190px!important;height:240px!important;animation-duration:7.5s!important}
+ .orbit-card{width:126px!important;height:220px!important;gap:3px!important}
+ .orbit-card img.orbit-photo{width:104px!important;height:155px!important;filter:drop-shadow(0 8px 10px rgba(65,49,36,.14))!important}
+ .orbit-card span.orbit-brand{font-size:16px!important}
+ .orbit-card small{font-size:6px!important;letter-spacing:.08em!important}
+ .orbit-card-one{transform:translate(-50%,-50%) rotateY(0deg) translateZ(126px)!important}
+ .orbit-card-two{transform:translate(-50%,-50%) rotateY(90deg) translateZ(126px)!important}
+ .orbit-card-three{transform:translate(-50%,-50%) rotateY(180deg) translateZ(126px)!important}
+ .orbit-card-four{transform:translate(-50%,-50%) rotateY(270deg) translateZ(126px)!important}
+}
+@media(max-width:390px){
+ .orbit-stage{height:245px!important;min-height:245px!important}
+ .orbit-card img.orbit-photo{width:94px!important;height:140px!important}
+ .orbit-card-one{transform:translate(-50%,-50%) rotateY(0deg) translateZ(116px)!important}
+ .orbit-card-two{transform:translate(-50%,-50%) rotateY(90deg) translateZ(116px)!important}
+ .orbit-card-three{transform:translate(-50%,-50%) rotateY(180deg) translateZ(116px)!important}
+ .orbit-card-four{transform:translate(-50%,-50%) rotateY(270deg) translateZ(116px)!important}
+}
+@media(prefers-reduced-motion:reduce){.orbit-ring{animation:none!important}}
+</style>
+
 </body></html>
