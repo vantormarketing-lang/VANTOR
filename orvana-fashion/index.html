@@ -894,11 +894,12 @@ body{font-family:Cairo,Arial,sans-serif}
   document.getElementById('modalTitle').textContent=current.name||'';
   document.getElementById('modalPrice').textContent=Number(current.price||0).toLocaleString('en-US')+' EGP';
   document.getElementById('modalDesc').textContent=current.description||'اختر اللون والمقاس المناسبين قبل إضافة المنتج إلى السلة.';
-  document.getElementById('swatches').innerHTML=(current.colors||[]).map((color,i)=>'<button class="swatch '+(i===0?'active':'')+'" style="background:'+safe(color)+'" aria-label="اللون '+(i+1)+'" onclick="chooseColor(this,\\''+safe(color)+'\\')"></button>').join('');
+  document.getElementById('swatches').innerHTML=(current.colors||[]).map((color,i)=>'<button type="button" class="swatch '+(i===0?'active':'')+'" data-color="'+safe(color)+'" style="background:'+safe(color)+'" aria-label="اللون '+(i+1)+'"></button>').join('');
   document.querySelector('.sizes').innerHTML=sizes.map((size,i)=>'<button type="button" class="size '+(i===0?'active':'')+'">'+safe(size)+'</button>').join('');
   document.getElementById('modalAdd').onclick=()=>{addCart(current.id);closeModal();};
   document.getElementById('productModal').classList.add('open');
  };
+ document.getElementById('swatches').addEventListener('click',e=>{const button=e.target.closest('.swatch');if(button)chooseColor(button,button.dataset.color||'');});
  window.chooseColor=function(el,color){document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(current)current.selectedColor=color;document.getElementById('modalDesc').textContent='تم اختيار اللون. اختر المقاس المناسب.';};
  document.addEventListener('click',e=>{const b=e.target.closest('.sizes .size');if(!b)return;document.querySelectorAll('.sizes .size').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(current)current.selectedSize=b.textContent.trim();});
  const params=new URLSearchParams(location.search);const requested=params.get('category');if(requested&&['نساء','رجال','أطفال','أحذية','العروض'].includes(requested))category=requested;
