@@ -6,7 +6,7 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: "missing_fields", message: "يرجى استكمال البيانات المطلوبة." }, 400);
   }
   if (String(data.brand_name).length > 120 || String(data.contact_name).length > 120 ||
-      String(data.email).length > 254 || String(data.phone).length > 40) {
+      String(data.email).length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(data.email).trim()) || String(data.phone).trim().length < 7 || String(data.phone).length > 40) {
     return json({ ok: false, error: "invalid_fields" }, 400);
   }
   try {
