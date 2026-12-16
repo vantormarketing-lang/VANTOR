@@ -905,5 +905,75 @@ body{font-family:Cairo,Arial,sans-serif}
  .studio-copy .studio-subtitle{text-align:center;margin:0 auto 15px!important;font-size:12px!important}
  .studio-copy .studio-cta{margin-inline:auto}
 }
+
+<style id="orvana-orbit-below-cta">
+/* Place the rotating brand showcase in normal flow, centered beneath the hero CTA. */
+.studio-scene{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ height:auto!important;
+ min-height:0!important;
+ padding:clamp(34px,5vw,58px) 18px 34px!important;
+ overflow:hidden!important;
+}
+.studio-scene:before{z-index:0!important}
+.studio-copy{
+ position:relative!important;
+ inset:auto!important;
+ z-index:4!important;
+ width:min(100%,1120px)!important;
+ max-width:1120px!important;
+ margin:0 auto!important;
+ padding:0 0 8px!important;
+ align-self:stretch!important;
+ text-align:left!important;
+}
+.studio-copy .orvana-hero-title{font-size:clamp(31px,3.5vw,48px)!important}
+.orbit-stage{
+ position:relative!important;
+ inset:auto!important;
+ z-index:2!important;
+ width:min(100%,760px)!important;
+ height:clamp(250px,31vw,340px)!important;
+ min-height:250px!important;
+ margin:10px auto 0!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ perspective:1050px!important;
+ overflow:visible!important;
+}
+.orbit-ring{
+ width:220px!important;
+ height:250px!important;
+ transform-style:preserve-3d!important;
+ animation:orvanaFashionOrbit 9s linear infinite!important;
+}
+.orbit-card{
+ width:150px!important;
+ height:218px!important;
+}
+.orbit-card-one{transform:translate(-50%,-50%) rotateY(0deg) translateZ(165px)!important}
+.orbit-card-two{transform:translate(-50%,-50%) rotateY(90deg) translateZ(165px)!important}
+.orbit-card-three{transform:translate(-50%,-50%) rotateY(180deg) translateZ(165px)!important}
+.orbit-card-four{transform:translate(-50%,-50%) rotateY(270deg) translateZ(165px)!important}
+.orbit-floor{bottom:-2%!important;left:25%!important;right:25%!important}
+@media(max-width:760px){
+ .studio-scene{padding:30px 14px 22px!important}
+ .studio-copy{width:100%!important;max-width:100%!important;text-align:center!important;padding:0!important}
+ .studio-copy .orvana-hero-title{font-size:clamp(29px,7vw,39px)!important}
+ .studio-copy .studio-subtitle{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+ .orbit-stage{width:100%!important;height:245px!important;min-height:245px!important;margin:8px auto 0!important;perspective:780px!important}
+ .orbit-ring{width:170px!important;height:210px!important;animation-duration:8s!important}
+ .orbit-card{width:112px!important;height:166px!important}
+ .orbit-card-one{transform:translate(-50%,-50%) rotateY(0deg) translateZ(120px)!important}
+ .orbit-card-two{transform:translate(-50%,-50%) rotateY(90deg) translateZ(120px)!important}
+ .orbit-card-three{transform:translate(-50%,-50%) rotateY(180deg) translateZ(120px)!important}
+ .orbit-card-four{transform:translate(-50%,-50%) rotateY(270deg) translateZ(120px)!important}
+}
+@media(prefers-reduced-motion:reduce){.orbit-ring{animation:none!important}}
+</style>
 </style>
 </body></html>
