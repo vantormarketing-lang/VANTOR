@@ -1,4 +1,5 @@
-import { json, requirePlatformAdmin, requireBrandActor } from "../_lib/db.js";
+import { json, requirePlatformAdmin, requireBrandActor } from "../../_lib/db.js";
+import { putProductImage, storageReady } from "../../_lib/storage.js";
 
 const TYPES = {
   "image/jpeg": "jpg",
@@ -12,7 +13,7 @@ export async function onRequestPost({ request, env }) {
   const brand = admin ? null : await requireBrandActor(request, env);
   const actor = admin || brand;
   if (!actor) return json({ ok: false, message: "سجّل الدخول قبل رفع الصور." }, 401);
-  if (!env.PRODUCT_IMAGES) return json({ ok: false, message: "تخزين الصور غير مربوط بعد. يلزم إعداد R2 باسم PRODUCT_IMAGES." }, 503);
+  if (!storageReady(env)) return json({ ok: false, message: "تخزين الصور لم يكتمل ربطه بعد. راجع متغيرات Neon Storage في إعدادات الموقع." }, 503);
 
   const requestSize = Number(request.headers.get("content-length") || 0);
   if (requestSize > MAX_BYTES + 128 * 1024) return json({ ok: false, message: "حجم الطلب أكبر من المسموح." }, 413);
@@ -38,17 +39,13 @@ export async function onRequestPost({ request, env }) {
     const isPng = file.type === "image/png" && view.length >= 8 && [0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a].every((v,i)=>view[i]===v);
     const isWebp = file.type === "image/webp" && view.length >= 12 && String.fromCharCode(...view.slice(0,4)) === "RIFF" && String.fromCharCode(...view.slice(8,12)) === "WEBP";
     if (!isJpeg && !isPng && !isWebp) return json({ ok: false, message: "محتوى الملف لا يطابق صيغة الصورة." }, 415);
-    const key = `products/${crypto.randomUUID()}.${extension}`;
-    await env.PRODUCT_IMAGES.put(key, bytes, {
-      httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" },
-      customMetadata: {
-        uploadedBy: String(actor.id),
-        role: actor.role,
-        brandId: brand ? String(brand.brand_id) : ""
-      }
-    });
-    return json({ ok: true, url: `/media/products/${key.split("/").pop()}` }, 201);
-  } catch {
-    return json({ ok: false, message: "فشل حفظ الصورة. حاول مرة أخرى." }, 503);
+
+    const filename = `${crypto.randomUUID()}.${extension}`;
+    const key = `products/${filename}`;
+    await putProductImage(env, key, bytes, file.type);
+    return json({ ok: true, url: `/media/products/${filename}` }, 201);
+  } catch (error) {
+    console.error("ORVANA product image upload failed:", error?.name || "storage_error");
+    return json({ ok: false, message: "فشل حفظ الصورة في مخزن Neon. تأكد من إعداد مفاتيح التخزين ثم حاول مرة أخرى." }, 503);
   }
 }
