@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e5d7c7">
+<title>بوابة التجار — ORVANA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e5d7c7;--ink:#292d32;--muted:#667078;--line:#d8cbbd;--olive:#292d32;--paper:#fffaf5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Arial,sans-serif}
+a{color:inherit}.wrap{max-width:920px;margin:auto;padding:26px 18px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}
+.logo{font-size:30px;font-weight:800;letter-spacing:.06em;direction:ltr}
+.top a{text-decoration:none;font-size:13px;font-weight:700}
+.hero{padding:34px;border:1px solid #ffffffa8;border-radius:22px;background:linear-gradient(130deg,#ffffff80,#ffffff20);box-shadow:0 18px 48px #292d3210;margin-bottom:20px}
+.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:800;color:#65736b}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.4;margin:7px 0}
+.hero p{color:var(--muted);font-size:14px;line-height:1.9;margin:0}
+.panel{background:var(--paper);border:1px solid #ffffffb0;border-radius:20px;padding:26px;box-shadow:0 14px 38px #292d3210}
+.panel h2{margin:0 0 5px;font-size:21px}.hint{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:800}
+input,textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font:inherit;font-size:13px;outline-color:#66786c}
+textarea{min-height:105px;resize:vertical}
+button{border:0;border-radius:28px;padding:12px 25px;background:var(--olive);color:white;font:700 14px Cairo;cursor:pointer}
+.actions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.status{font-size:12px;color:var(--muted);min-height:20px}
+.note{margin-top:20px;padding:13px 15px;border-radius:12px;background:#f1e9df;color:#626d75;font-size:12px;line-height:1.8}
+@media(max-width:620px){.wrap{padding:18px 12px 35px}.hero{padding:23px}.panel{padding:18px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{margin-bottom:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">ORVANA</div><a href="./">العودة إلى المتجر ←</a></header>
+<section class="hero"><div class="eyebrow">ORVANA PARTNER PORTAL</div><h1>خلّي براندك جزء من ORVANA</h1><p>قدّم بيانات متجرك، وفريق ORVANA هيراجع الطلب ويتواصل معاك لاستكمال خطوات الانضمام.</p></section>
+<section class="panel"><h2>طلب انضمام براند</h2><p class="hint">املأ البيانات الأساسية بدقة. إرسال الطلب لا يعني تفعيل المتجر تلقائيًا؛ الطلب يخضع للمراجعة.</p>
+<form id="vendorForm"><div class="grid">
+<div class="field"><label for="brand">اسم البراند *</label><input id="brand" name="brand_name" required maxlength="120" placeholder="اسم البراند"></div>
+<div class="field"><label for="person">اسم مسؤول التواصل *</label><input id="person" name="contact_name" required maxlength="120" placeholder="الاسم بالكامل"></div>
+<div class="field"><label for="email">البريد الإلكتروني *</label><input id="email" name="email" type="email" required placeholder="name@example.com"></div>
+<div class="field"><label for="phone">رقم الموبايل *</label><input id="phone" name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+<div class="field full"><label for="website">موقع البراند أو حسابه الرسمي</label><input id="website" name="website" type="url" placeholder="https://"></div>
+<div class="field full"><label for="notes">نبذة عن البراند والمنتجات</label><textarea id="notes" name="notes" placeholder="نوع الملابس، الفئات المستهدفة، وأي تفاصيل تساعدنا في مراجعة الطلب"></textarea></div>
+</div><div class="actions"><button type="submit" id="submitBtn">إرسال طلب الانضمام</button><span class="status" id="status" role="status" aria-live="polite"></span></div></form>
+<div class="note">بياناتك تُستخدم لمراجعة طلب الانضمام والتواصل بشأنه فقط. لا تضع كلمات مرور أو بيانات دفع في هذا النموذج.</div>
+</section>
+</div>
+<script>
+const form=document.getElementById('vendorForm'),status=document.getElementById('status'),btn=document.getElementById('submitBtn');
+form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;btn.textContent='جارٍ إرسال الطلب...';status.textContent='';
+try{const response=await fetch('/api/brand-applications',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.message||'تعذر إرسال الطلب حاليًا. حاول مرة أخرى.');status.textContent=data.message||'تم استلام طلبك بنجاح.';form.reset();}
+catch(error){status.textContent=error.message;}
+finally{btn.disabled=false;btn.textContent='إرسال طلب الانضمام';}});
+</script>
+</body></html>
