@@ -50,12 +50,12 @@
     const p = products.find(x => String(x.id) === String(id ?? current?.id));
     if (!p) return;
     const line = cartLines.find(x => String(x.id) === String(p.id));
-    if (line) line.quantity++; else cartLines.push({id:p.id, quantity:1, size:"M", color:(p.colors||[])[0]||""});
+    if (line) line.quantity++; else cartLines.push({id:p.id, quantity:1, size:current?.selectedSize||"M", color:current?.selectedColor||(p.colors||[])[0]||""});
     persist();
     if (typeof toast === "function") toast("تمت إضافة المنتج إلى السلة");
   };
   window.showCart = () => { renderCart(); cartModal.classList.add("open"); };
-  window.openBrandApplication = () => appModal.classList.add("open");
+  window.openBrandApplication = () => { location.href = "vendor.html"; };
   document.addEventListener("click", e => {
     const qty = e.target.closest("[data-qty]"), remove = e.target.closest("[data-remove]");
     if (qty) { const x=cartLines.find(y=>String(y.id)===qty.dataset.id); if(x)x.quantity+=Number(qty.dataset.qty); cartLines=cartLines.filter(x=>x.quantity>0); persist(); renderCart(); }
