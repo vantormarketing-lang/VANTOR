@@ -14,6 +14,9 @@ export async function onRequestPost({ request, env }) {
   if (!actor) return json({ ok: false, message: "سجّل الدخول قبل رفع الصور." }, 401);
   if (!env.PRODUCT_IMAGES) return json({ ok: false, message: "تخزين الصور غير مربوط بعد. يلزم إعداد R2 باسم PRODUCT_IMAGES." }, 503);
 
+  const requestSize = Number(request.headers.get("content-length") || 0);
+  if (requestSize > MAX_BYTES + 128 * 1024) return json({ ok: false, message: "حجم الطلب أكبر من المسموح." }, 413);
+
   let form;
   try { form = await request.formData(); }
   catch { return json({ ok: false, message: "تعذر قراءة ملف الصورة." }, 400); }
@@ -29,8 +32,14 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
+    const bytes = await file.arrayBuffer();
+    const view = new Uint8Array(bytes);
+    const isJpeg = file.type === "image/jpeg" && view.length >= 3 && view[0] === 0xff && view[1] === 0xd8 && view[2] === 0xff;
+    const isPng = file.type === "image/png" && view.length >= 8 && [0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a].every((v,i)=>view[i]===v);
+    const isWebp = file.type === "image/webp" && view.length >= 12 && String.fromCharCode(...view.slice(0,4)) === "RIFF" && String.fromCharCode(...view.slice(8,12)) === "WEBP";
+    if (!isJpeg && !isPng && !isWebp) return json({ ok: false, message: "محتوى الملف لا يطابق صيغة الصورة." }, 415);
     const key = `products/${crypto.randomUUID()}.${extension}`;
-    await env.PRODUCT_IMAGES.put(key, await file.arrayBuffer(), {
+    await env.PRODUCT_IMAGES.put(key, bytes, {
       httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" },
       customMetadata: {
         uploadedBy: String(actor.id),
