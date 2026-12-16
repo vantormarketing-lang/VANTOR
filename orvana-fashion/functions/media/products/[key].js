@@ -5,7 +5,7 @@ const TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 export async function onRequestGet({ params, env }) {
   if (!storageReady(env)) return new Response("Image storage unavailable", { status: 503 });
   const key = String(params.key || "");
-  if (!/^[0-9a-f-]{36}\\.(?:jpg|png|webp)$/i.test(key)) {
+  if (!/^[0-9a-f-]{36}\.(?:jpg|png|webp)$/i.test(key)) {
     return new Response("Not found", { status: 404 });
   }
   try {
