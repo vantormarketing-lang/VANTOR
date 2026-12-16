@@ -4,6 +4,8 @@ export async function onRequest({request,env}) {
   if (request.method !== "POST") {
     return json({ok:false,message:"هذه العملية تقبل POST فقط."},405,{"allow":"POST"});
   }
+
+  let stage="request";
   try {
     const d=await body(request);
     const email=String(d?.email||"").trim().toLowerCase();
@@ -20,22 +22,40 @@ export async function onRequest({request,env}) {
       return json({ok:false,message:"كلمة المرور يجب ألا تقل عن 10 أحرف."},400);
     }
 
+    // Validate every required secret before creating the database account.
+    if(!env.DATABASE_URL) {
+      return json({ok:false,code:"BOOTSTRAP_CONFIG_DATABASE_URL",message:"إعداد اتصال قاعدة البيانات ناقص في Cloudflare."},503);
+    }
+    if(!env.SESSION_SECRET || String(env.SESSION_SECRET).length<32) {
+      return json({ok:false,code:"BOOTSTRAP_CONFIG_SESSION_SECRET",message:"إعداد SESSION_SECRET ناقص أو أقصر من المطلوب في Cloudflare."},503);
+    }
+
+    stage="database_check";
     const sql=database(env);
     const existing=await sql`SELECT id FROM public.platform_admins WHERE lower(email)=${email} LIMIT 1`;
     if(existing.length) {
       return json({ok:false,message:"تم إعداد حساب الإدارة بالفعل. استخدم تسجيل الدخول."},409);
     }
 
+    stage="password_hash";
     const salt=crypto.randomUUID()+crypto.randomUUID();
     const hash=await passwordHash(password,salt);
+
+    stage="owner_insert";
     const rows=await sql`INSERT INTO public.platform_admins(email,password_hash,password_salt) VALUES(${email},${hash},${salt}) RETURNING id,email`;
     if(!rows?.[0]?.id) throw new Error("Owner insert completed without returning an id");
 
+    stage="session_create";
     const token=await createSession({role:"platform_admin",id:rows[0].id},env);
     return json({ok:true,role:"platform_admin",email},200,{"set-cookie":sessionCookie(token)});
   } catch(error) {
-    // Keep secrets out of the browser response; retain the real cause in Cloudflare runtime logs.
-    console.error("[ORVANA_BOOTSTRAP_FAILURE]",error?.name||"Error",error?.message||String(error));
-    return json({ok:false,code:"BOOTSTRAP_INTERNAL",message:"فشل إنشاء حساب المالك داخل الخادم. رمز التشخيص: BOOTSTRAP_INTERNAL"},503);
+    console.error("[ORVANA_BOOTSTRAP_FAILURE]",stage,error?.name||"Error",error?.message||String(error));
+    const code={
+      database_check:"BOOTSTRAP_DATABASE",
+      password_hash:"BOOTSTRAP_PASSWORD_HASH",
+      owner_insert:"BOOTSTRAP_OWNER_INSERT",
+      session_create:"BOOTSTRAP_SESSION"
+    }[stage]||"BOOTSTRAP_INTERNAL";
+    return json({ok:false,code,message:"فشل إنشاء حساب المالك. رمز التشخيص: "+code},503);
   }
 }
