@@ -539,10 +539,10 @@ footer{background:#302820!important}
   </div>
   <div class="mannequin-stage orbit-stage" aria-label="مجموعة ملابس تدور في عرض دائري">
    <div class="orbit-ring">
-    <article class="orbit-card orbit-card-one"><span class="orbit-brand">ZARA</span><i class="orbit-mark">Z</i><small>CONTEMPORARY STYLE</small></article>
-    <article class="orbit-card orbit-card-two"><span class="orbit-brand">MANGO</span><i class="orbit-mark">M</i><small>MODERN ELEGANCE</small></article>
-    <article class="orbit-card orbit-card-three"><span class="orbit-brand">COS</span><i class="orbit-mark">C</i><small>MINIMAL WARDROBE</small></article>
-    <article class="orbit-card orbit-card-four"><span class="orbit-brand">MASSIMO<br>DUTTI</span><i class="orbit-mark">MD</i><small>TIMELESS COLLECTION</small></article>
+    <article class="orbit-card orbit-card-one"><span class="orbit-brand">ZARA</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=420&q=85" alt="ZARA fashion style"><small>CONTEMPORARY STYLE</small></article>
+    <article class="orbit-card orbit-card-two"><span class="orbit-brand">MANGO</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=420&q=85" alt="MANGO fashion style"><small>MODERN ELEGANCE</small></article>
+    <article class="orbit-card orbit-card-three"><span class="orbit-brand">COS</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=420&q=85" alt="COS minimalist fashion"><small>MINIMAL WARDROBE</small></article>
+    <article class="orbit-card orbit-card-four"><span class="orbit-brand">MASSIMO<br>DUTTI</span><img class="orbit-photo" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=420&q=85" alt="Massimo Dutti fashion style"><small>TIMELESS COLLECTION</small></article>
    </div>
    <div class="orbit-floor"></div>
   </div>
@@ -641,5 +641,55 @@ button,.btn,.studio-cta,.nav a.active{background-color:#292d32!important}
 .price,.vendor{color:#292d32!important}
 @media(max-width:560px){.header .brandmark-main strong{font-size:34px!important;letter-spacing:.035em!important}}
 
+</style>
+
+<!-- ORVANA BRAND ORBIT + WORDMARK COLOR FIX -->
+<style>
+/* Remove every burgundy/gold per-letter treatment from the ORVANA header logo. */
+.header .brandmark-main strong,
+.header .brandmark-main strong span,
+.header .brandmark-main strong .logo-burgundy,
+.header .brandmark-main strong .logo-dual,
+.header .brandmark-main strong .logo-gold{
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ background:linear-gradient(112deg,#292d32 0%,#c8d0d5 46%,#292d32 72%,#c8d0d5 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ text-shadow:none!important;
+}
+.header .brandmark-main strong span{font-family:Arial,Helvetica,sans-serif!important;font-weight:800!important}
+.header .brandmark-main strong span:first-child{font-size:1.12em!important;font-weight:900!important}
+/* Orbit: actual brand name + fashion image directly on the shared studio background. */
+.orbit-card{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;padding:0!important;overflow:visible!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:9px!important;
+}
+.orbit-card span.orbit-brand{
+ display:block!important;position:static!important;width:auto!important;
+ padding:0!important;margin:0!important;background:none!important;
+ color:#292d32!important;-webkit-text-fill-color:#292d32!important;
+ font:800 clamp(24px,2.7vw,36px)/1 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.045em!important;text-align:center!important;text-shadow:none!important;
+}
+.orbit-card .orbit-photo{
+ display:block!important;width:clamp(92px,10vw,136px)!important;
+ height:clamp(112px,12vw,154px)!important;object-fit:cover!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:transparent!important;opacity:.96!important;
+}
+.orbit-card small{
+ display:block!important;color:#667078!important;
+ font:700 9px Arial,Helvetica,sans-serif!important;
+ letter-spacing:.16em!important;text-align:center!important;
+}
+.orbit-mark{display:none!important}
+@media(max-width:760px){
+ .orbit-card{gap:7px!important}
+ .orbit-card span.orbit-brand{font-size:clamp(19px,4.6vw,27px)!important}
+ .orbit-card .orbit-photo{width:78px!important;height:96px!important}
+ .orbit-card small{font-size:7px!important;letter-spacing:.1em!important}
+}
 </style>
 </body></html>
