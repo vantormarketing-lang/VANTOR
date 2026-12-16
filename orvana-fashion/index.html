@@ -314,12 +314,81 @@ footer{background:#1b1a19}
  .dark-category span{font-size:11px}
 }
 
+
+/* Clean transparent header + organized storefront layout */
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden}
+.header.dark-luxe-header{position:absolute;z-index:30;top:0;left:0;right:0;width:100%;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.dark-luxe-header .headmain{max-width:none;min-height:76px;padding:10px clamp(16px,4vw,58px);grid-template-columns:1fr auto 1fr;background:transparent!important}
+.dark-luxe-header .menu-trigger{width:42px;height:42px;display:grid;place-items:center;border:0;background:transparent!important;color:#fff;font-size:27px;line-height:1;cursor:pointer;text-shadow:0 1px 10px #0008}
+.dark-luxe-header .brandmark-main strong{font-size:clamp(29px,3.2vw,42px)!important;letter-spacing:-1.5px!important;text-shadow:0 1px 12px #0008!important}
+.dark-luxe-header .head-actions{gap:clamp(9px,1.5vw,18px)}
+.dark-luxe-header .iconbtn{background:transparent!important;border:0!important;color:#fff!important;font-size:23px;text-shadow:0 1px 10px #0009}
+.dark-luxe-header .nav{display:none;position:absolute;top:66px;left:clamp(14px,4vw,58px);right:auto;min-width:210px;padding:14px 20px!important;flex-direction:column;align-items:flex-start;gap:15px!important;background:rgba(15,16,17,.74)!important;border:1px solid #ffffff22;border-radius:12px;box-shadow:0 14px 35px #0004;backdrop-filter:blur(12px);z-index:50}
+.dark-luxe-header .nav.nav-open{display:flex!important}
+.dark-luxe-header .nav a{display:block;width:100%;padding:4px 0!important;color:#fff!important;font-size:14px;text-decoration:none;border:0!important;background:transparent!important}
+.dark-luxe-header .nav a:hover,.dark-luxe-header .nav a.active{color:#d7b0b8!important}
+.dark-editorial-hero{margin:0!important;padding:0!important}
+.dark-hero-scene{height:clamp(570px,68vw,820px);min-height:570px}
+.dark-hero-copy{top:29%;left:5.5%;max-width:min(56%,680px)}
+.dark-hero-copy h1{font-size:clamp(40px,5.5vw,76px);line-height:1.1;max-width:700px}
+.dark-category-row{left:4%;right:4%;bottom:18px;gap:12px}
+.dark-category{height:clamp(90px,12vw,145px);border-radius:13px;border:1px solid #ffffff55;box-shadow:0 8px 22px #0003}
+.dark-category img{filter:brightness(.78) saturate(.82)}
+.brands-wrap{max-width:1400px;margin:0 auto;padding:48px clamp(16px,4vw,58px) 24px}
+.brands-title{margin:0 0 22px;text-align:center;font-size:25px;letter-spacing:.22em}
+.brands{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.brand-chip{min-width:104px;padding:12px 18px;border-radius:5px;box-shadow:none}
+.section{max-width:1400px;margin:0 auto;padding:34px clamp(16px,4vw,58px) 55px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.section-head h2{margin:0;font-size:clamp(23px,3vw,32px)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filter{border-radius:30px;padding:9px 18px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product-card{min-width:0;border-radius:8px;overflow:hidden;box-shadow:0 5px 20px #33251b0d}
+.benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding:28px clamp(16px,4vw,58px);text-align:center}
+.join{max-width:1400px;margin:38px auto;padding:28px clamp(16px,4vw,58px);border-radius:0;gap:28px}
+footer{padding:32px clamp(16px,4vw,58px);text-align:center}
+@media(max-width:760px){
+ .dark-luxe-header .headmain{min-height:66px;padding:7px 12px;grid-template-columns:1fr auto 1fr}
+ .dark-luxe-header .brandmark-main strong{font-size:28px!important}
+ .dark-luxe-header .menu-trigger{font-size:24px;width:36px;height:38px}
+ .dark-luxe-header .head-actions{gap:7px}
+ .dark-luxe-header .iconbtn{font-size:20px;padding:2px}
+ .dark-luxe-header .nav{top:58px;left:10px;min-width:190px;padding:12px 16px!important;gap:12px!important}
+ .dark-hero-scene{height:690px;min-height:620px}
+ .dark-hero-copy{top:26%;left:5%;max-width:75%}
+ .dark-hero-copy h1{font-size:clamp(34px,9vw,49px);line-height:1.12}
+ .dark-category-row{left:10px;right:10px;bottom:12px;gap:7px}
+ .dark-category{height:84px;border-radius:9px}
+ .dark-category span{font-size:12px}
+ .brands-wrap{padding:30px 14px 15px}
+ .brands-title{font-size:21px;margin-bottom:16px}
+ .brands{gap:7px}
+ .brand-chip{min-width:calc(33.333% - 7px);padding:10px 8px;font-size:11px}
+ .section{padding:25px 13px 38px}
+ .section-head{align-items:flex-start;flex-direction:column;gap:5px;margin-bottom:16px}
+ .filters{gap:6px;margin-bottom:16px}
+ .filter{padding:8px 13px;font-size:12px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;padding:23px 12px;font-size:12px}
+ .join{margin:22px 12px;padding:20px 15px;gap:14px}
+ footer{padding:25px 14px}
+}
+@media(max-width:380px){
+ .dark-hero-scene{height:640px;min-height:600px}
+ .dark-hero-copy h1{font-size:32px}
+ .dark-category{height:72px}
+ .dark-category span{font-size:10px}
+ .brand-chip{min-width:calc(50% - 7px)}
+}
+
 </style>
 </head>
 <body>
 <header class="header dark-luxe-header">
  <div class="headmain">
-  <button class="menu-trigger" aria-label="القائمة" onclick="document.querySelector('.nav').classList.toggle('nav-open')">☰</button>
+  <button class="menu-trigger" aria-label="القائمة" onclick="const n=document.querySelector('.dark-luxe-header .nav');const opened=n.classList.toggle('nav-open');this.setAttribute('aria-expanded',String(opened))">☰</button>
   <div class="brandmark brandmark-main"><strong><span>O</span><span class="logo-burgundy">R</span><span>V</span><span class="logo-dual">A</span><span>N</span><span class="logo-burgundy">A</span></strong></div>
   <div class="head-actions">
    <button class="iconbtn" aria-label="البحث" onclick="document.getElementById('search').focus()">⌕</button>
