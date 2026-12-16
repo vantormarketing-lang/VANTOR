@@ -876,7 +876,7 @@ body{font-family:Cairo,Arial,sans-serif}
   document.getElementById('productModal').classList.add('open');
  };
  window.chooseColor=function(el,color){document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(current)current.selectedColor=color;document.getElementById('modalDesc').textContent='تم اختيار اللون. اختر المقاس المناسب.';};
- const sizeButtons=document.querySelectorAll('.sizes .size');sizeButtons.forEach(b=>b.addEventListener('click',()=>{sizeButtons.forEach(x=>x.classList.remove('active'));b.classList.add('active');if(current)current.selectedSize=b.textContent.trim();}));
+ document.addEventListener('click',e=>{const b=e.target.closest('.sizes .size');if(!b)return;document.querySelectorAll('.sizes .size').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(current)current.selectedSize=b.textContent.trim();});
  const params=new URLSearchParams(location.search);const requested=params.get('category');if(requested&&['نساء','رجال','أطفال','أحذية','العروض'].includes(requested))category=requested;
  window.renderProducts();
 })();
