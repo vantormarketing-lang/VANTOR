@@ -1,4 +1,4 @@
-const CACHE_NAME='orvana-pwa-v6';
+const CACHE_NAME='orvana-pwa-v7';
 const CORE=['./','./index.html','./manifest.webmanifest','./assets/icons/orvana-app.svg'];
 
 self.addEventListener('install',event=>{
