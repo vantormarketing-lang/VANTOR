@@ -654,6 +654,37 @@ header.bar#siteHeader .language-menu:not([hidden]){display:block!important}
  #siteHeader .orvana-wordmark{font-size:25px!important;letter-spacing:.15em!important}
  #siteHeader .orvana-wordmark>span:last-child{letter-spacing:.15em!important}
 }
+
+/* High-contrast ORVANA typography — replace every pale-blue/cyan heading accent */
+:root{--accent:#c5a77e!important;--accent-soft:#e0c9a7!important}
+.hero h1{
+ color:#f6f0e7!important;-webkit-text-fill-color:#f6f0e7!important;
+ background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;
+ text-shadow:0 3px 26px rgba(0,0,0,.28)!important;
+}
+.hero-subtitle{color:#d8c4a8!important;text-shadow:0 2px 14px rgba(0,0,0,.35)!important}
+.hero-cta span,.hero-cta b,.hero-scroll,.tag b{color:#c5a77e!important}
+.hero-rule{background:linear-gradient(90deg,transparent,rgba(197,167,126,.18),rgba(197,167,126,.62),rgba(197,167,126,.18),transparent)!important}
+.hero-rule span{background:#c5a77e!important;box-shadow:0 0 10px rgba(197,167,126,.55)!important}
+.intro-grid .leads-headline,.content h2,.contact h2,.workhead h2{
+ color:#f4eee5!important;-webkit-text-fill-color:#f4eee5!important;
+ text-shadow:0 2px 20px rgba(0,0,0,.25)!important;
+}
+.content h2 span,.contact h2 span,.workhead h2 span{color:#c5a77e!important;-webkit-text-fill-color:#c5a77e!important}
+#work .project .meta h3,.project .meta h3{
+ color:#f4eee5!important;-webkit-text-fill-color:#f4eee5!important;
+ text-shadow:0 2px 14px rgba(0,0,0,.28)!important;
+}
+#work .project .meta span,#work .projecttop{color:rgba(246,240,232,.78)!important}
+#work .project-detail{color:#d9bd96!important}
+#siteHeader .top-nav a:hover{color:#c5a77e!important}
+.label,.number,.caption,.status,.story>span,.process-step>span{color:#c5a77e!important}
+@media(max-width:700px){
+ .hero h1{font-size:clamp(43px,11vw,64px)!important}
+ .hero-subtitle{color:#e0c9a7!important}
+ #work .project .meta h3{font-size:19px!important}
+}
+
 </style>
 
 <!-- WhatsApp / social share preview -->
