@@ -628,6 +628,32 @@ header.bar#siteHeader .language-menu:not([hidden]){display:block!important}
  .intro-grid .copy,.workhead p,.contact>p:not(.form-note){padding:0!important}
  #work .project{padding:0!important}
 }
+
+/* ORVANA custom wordmark — refine the lettering, not the site layout */
+#siteHeader .orvana-wordmark{
+ display:inline-flex!important;align-items:center!important;gap:0!important;
+ font-family:'Playfair Display',Georgia,serif!important;
+ font-size:clamp(25px,2.35vw,32px)!important;font-weight:500!important;
+ letter-spacing:.19em!important;line-height:1!important;
+ color:#26332f!important;text-shadow:none!important;
+ text-transform:uppercase!important;
+}
+#siteHeader .orvana-wordmark .wordmark-o{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:.92em;height:.92em;margin-right:.055em;
+ border:1.25px solid #927b62;border-radius:50%;
+ font-family:'Cormorant Garamond','Times New Roman',serif!important;
+ font-size:.91em!important;font-weight:400!important;letter-spacing:0!important;
+ line-height:1!important;color:#927b62!important;
+ transform:translateY(-.015em) rotate(-8deg);
+}
+#siteHeader .orvana-wordmark>span:last-child{letter-spacing:.19em!important}
+#siteHeader .orvana-wordmark:hover{color:#26332f!important;opacity:.88}
+.content h2 span,.contact h2 span{color:#927b62!important}
+@media(max-width:700px){
+ #siteHeader .orvana-wordmark{font-size:25px!important;letter-spacing:.15em!important}
+ #siteHeader .orvana-wordmark>span:last-child{letter-spacing:.15em!important}
+}
 </style>
 
 <!-- WhatsApp / social share preview -->
@@ -646,7 +672,7 @@ header.bar#siteHeader .language-menu:not([hidden]){display:block!important}
 </head>
 <body><div class="smoke" aria-hidden="true"></div>
 <header class="bar" id="siteHeader">
-<a class="brand" href="#home" aria-label="ORVANA home">ORVANA</a>
+<a class="brand orvana-wordmark" href="#home" aria-label="ORVANA home"><span class="wordmark-o">O</span><span>RVANA</span></a>
 <nav class="top-nav" aria-label="Main navigation">
 <a href="#work" data-en="Work" data-ar="أعمالنا">Work</a>
 <a href="#about" data-en="About" data-ar="من نحن">About</a>
