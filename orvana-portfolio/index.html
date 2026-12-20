@@ -373,6 +373,85 @@ html[dir="rtl"] .contact-form select,html[dir="rtl"] .contact-form textarea{dire
 html[dir="rtl"] .project-detail{direction:rtl}
 html[dir="rtl"] .orvana-wordmark{direction:ltr}
 @media(max-width:700px){.bar{gap:8px}.bar nav{display:none!important}.lang-switch{margin-inline-start:auto}.project-detail{font-size:10px}}
+
+/* ORVANA FINAL — photographic reference layout */
+:root{--hero-image:url("https://images.unsplash.com/photo-1779444480590-9bf6f021d5d4?auto=format&fit=crop&w=2400&q=88")}
+html,body{background:#080706!important;color:#f5f1eb!important}
+body{font-family:Lato,Arial,sans-serif!important}
+.smoke{display:none!important}
+body:before{content:"";position:fixed;inset:0;z-index:0;background:linear-gradient(90deg,rgba(8,7,6,.78) 0%,rgba(8,7,6,.45) 48%,rgba(8,7,6,.18) 100%),linear-gradient(0deg,rgba(8,7,6,.24),rgba(8,7,6,.08)),var(--hero-image) center 52%/cover no-repeat;transform:scale(1.015)}
+body:after{z-index:1!important;background:linear-gradient(90deg,rgba(0,0,0,.16),transparent 72%)!important}
+.bar{position:absolute!important;top:0;left:0;right:0;height:64px!important;padding:0 4.2vw!important;display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;gap:18px!important;background:rgba(10,9,8,.24)!important;border:0!important;backdrop-filter:blur(8px)!important;z-index:10!important}
+.bar .brand{display:block!important;grid-column:1;justify-self:start!important;color:#f7f2e9!important;font:500 21px 'Playfair Display',serif!important;letter-spacing:.025em!important}
+.bar .top-nav{display:flex!important;grid-column:2;justify-self:center!important;gap:27px!important;width:auto!important}
+.bar .top-nav a{color:rgba(250,246,238,.9)!important;font:500 10px Lato,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important}
+.bar .top-nav a:hover{color:#fff!important}
+.language-wrap{grid-column:3;justify-self:end;position:relative}
+.lang-switch{height:34px!important;min-width:84px!important;display:flex!important;align-items:center!important;gap:8px!important;padding:0 11px!important;border:1px solid rgba(255,255,255,.36)!important;border-radius:22px!important;background:rgba(15,14,13,.32)!important;color:#fff!important;font:500 11px Lato,sans-serif!important;backdrop-filter:blur(14px)!important;cursor:pointer}
+.lang-switch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
+.lang-chevron{font-size:14px;line-height:1;margin-left:auto}
+.language-menu{position:absolute;right:0;top:42px;width:132px;padding:5px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(250,248,244,.96);box-shadow:0 14px 35px rgba(0,0,0,.25);backdrop-filter:blur(18px);z-index:20}
+.language-menu[hidden]{display:none!important}
+.language-menu button{width:100%;display:flex;align-items:center;gap:9px;padding:9px 8px;border:0;border-radius:7px;background:transparent;color:#28231e;text-align:left;font:500 11px Lato,sans-serif;cursor:pointer}
+.language-menu button:hover{background:rgba(120,94,68,.12)}
+.language-menu button span{font-size:14px}
+main{z-index:2!important}
+.hero{min-height:100svh!important;padding:90px 4.2vw 54px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;text-align:left!important}
+.hero-copy-block{width:min(100%,560px);margin-top:clamp(35px,8vh,90px)}
+.hero h1{margin:0!important;font:400 clamp(48px,6.1vw,82px)/1.02 'Playfair Display',serif!important;letter-spacing:-.035em!important;color:#f7f2eb!important;background:none!important;-webkit-text-fill-color:#f7f2eb!important}
+.hero-subtitle{margin:16px 0 0!important;color:rgba(255,250,242,.92)!important;font:400 clamp(14px,1.7vw,18px) Lato,sans-serif!important;letter-spacing:.015em!important}
+.hero-cta{margin-top:28px!important;display:inline-flex!important;align-items:center!important;gap:16px!important;padding:10px 17px!important;border:1px solid rgba(255,255,255,.38)!important;border-radius:28px!important;background:rgba(38,32,26,.52)!important;color:#fff8ee!important;font:500 11px Lato,sans-serif!important;backdrop-filter:blur(12px)!important;transition:.2s}
+.hero-cta:hover{background:rgba(90,70,52,.72)!important;transform:translateY(-2px)}
+.hero-cta b{font-size:15px;font-weight:400}
+section.content{position:relative;z-index:2;padding:88px 7vw!important;background:rgba(8,7,6,.86)!important;border-top:1px solid rgba(255,255,255,.1)!important;backdrop-filter:blur(18px)}
+section.content#about{background:rgba(10,9,8,.9)!important}
+.label{margin-bottom:24px!important;color:#c6ad91!important;font-size:10px!important;letter-spacing:.18em!important}
+.intro-grid{grid-template-columns:1fr 1fr!important;gap:7vw!important;align-items:center!important}
+.intro-grid .leads-headline{white-space:normal!important;color:#f6f0e8!important;font:400 clamp(30px,4.5vw,56px)/1.1 'Playfair Display',serif!important;letter-spacing:-.02em!important}
+.intro-grid .copy{max-width:500px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:rgba(246,240,232,.78)!important;font-size:14px!important;line-height:1.8!important}
+.workhead{align-items:end!important;margin-bottom:28px!important}
+.workhead h2{color:#f6f0e8!important;font:400 clamp(35px,5vw,58px)/1.05 'Playfair Display',serif!important;white-space:normal!important;display:block!important}
+.workhead p{color:rgba(246,240,232,.72)!important}
+.projects{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.project{padding:16px!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.18)!important;background:rgba(255,255,255,.07)!important;backdrop-filter:blur(20px)!important}
+.projecttop,.meta span{color:rgba(246,240,232,.68)!important}
+.meta h3{color:#f6f0e8!important}
+.project-detail{color:#fff5e9!important;border-color:rgba(255,255,255,.3)!important;background:rgba(255,255,255,.08)!important}
+.project .visual{min-height:210px!important}
+.contact{background:rgba(9,8,7,.93)!important}
+.contact h2{color:#f6f0e8!important;font:400 clamp(38px,6vw,70px)/1.04 'Playfair Display',serif!important}
+.contact p{color:rgba(246,240,232,.74)!important}
+.contact-form{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.16)!important}
+.contact-form label{color:#eee2d2!important}
+.contact-form select,.contact-form textarea{color:#f8f1e8!important;background:rgba(0,0,0,.22)!important;border-color:rgba(255,255,255,.2)!important}
+.contact-form select option{color:#222}
+.form-submit{color:#fff!important;background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.35)!important}
+.form-note,.bottom,footer{color:rgba(246,240,232,.58)!important;border-color:rgba(255,255,255,.12)!important}
+html[dir="rtl"] .hero{text-align:right!important;align-items:flex-start!important}
+html[dir="rtl"] .hero-copy-block{margin-left:0;margin-right:auto}
+html[dir="rtl"] .language-menu{right:auto;left:0}
+html[dir="rtl"] .language-menu button{text-align:right}
+@media(max-width:700px){
+ .bar{height:62px!important;padding:0 5vw!important;grid-template-columns:1fr auto!important;gap:10px!important}
+ .bar .brand{grid-column:1;font-size:19px!important}
+ .bar .top-nav{display:flex!important;grid-column:1/3;grid-row:2;justify-self:start!important;gap:18px!important;position:absolute!important;left:5vw!important;top:72px!important}
+ .bar .top-nav a{font-size:10px!important}
+ .language-wrap{grid-column:2;grid-row:1}
+ .hero{padding:130px 5vw 48px!important;min-height:100svh!important}
+ .hero-copy-block{margin-top:7vh!important;width:min(100%,420px)}
+ .hero h1{font-size:clamp(43px,11vw,64px)!important}
+ .hero-subtitle{font-size:14px!important;margin-top:13px!important}
+ .hero-cta{margin-top:23px!important}
+ section.content{padding:68px 5vw!important}
+ .intro-grid{grid-template-columns:1fr!important;gap:18px!important}
+ .intro-grid .copy{font-size:13px!important}
+ .projects{grid-template-columns:1fr!important}
+ .project .visual{min-height:180px!important}
+ .contact-form{padding:16px!important}
+}
+@media(max-width:390px){.bar .top-nav{gap:14px!important}.bar .top-nav a{font-size:9px!important}.hero{padding-top:126px!important}}
+@media(prefers-reduced-motion:reduce){.hero-cta{transition:none!important}}
+
 </style>
 
 <!-- WhatsApp / social share preview -->
@@ -390,12 +469,32 @@ html[dir="rtl"] .orvana-wordmark{direction:ltr}
 <meta name="twitter:image" content="https://orvana-portfolio.pages.dev/assets/icons/orvana-app.svg">
 </head>
 <body><div class="smoke" aria-hidden="true"></div>
-<header class="bar"><nav class="top-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#stories">Stories</a><a href="#motion">Motion</a><a href="#contact">Contact</a></nav><button class="lang-switch" id="languageToggle" type="button" aria-label="Change language" aria-pressed="false"><span aria-hidden="true">文</span><span id="languageLabel">العربية</span></button></header>
+<header class="bar" id="siteHeader">
+<a class="brand" href="#home" aria-label="ORVANA home">ORVANA</a>
+<nav class="top-nav" aria-label="Main navigation">
+<a href="#work" data-en="Work" data-ar="أعمالنا">Work</a>
+<a href="#about" data-en="About" data-ar="من نحن">About</a>
+<a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+</nav>
+<div class="language-wrap">
+<button class="lang-switch" id="languageToggle" type="button" aria-haspopup="true" aria-expanded="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.4 2.5 3.5 5.6 3.5 9.2s-1.1 6.7-3.5 9.2c-2.4-2.5-3.5-5.6-3.5-9.2S9.6 5.3 12 2.8Z"/></svg>
+<span id="languageLabel">EN</span><span class="lang-chevron">⌄</span>
+</button>
+<div class="language-menu" id="languageMenu" hidden>
+<button type="button" data-lang="en"><span>🇬🇧</span> English</button>
+<button type="button" data-lang="ar"><span>🇪🇬</span> العربية</button>
+</div></div></header>
 <main>
-<section class="hero" id="home"><h1 class="orvana-wordmark"><svg viewBox="0 0 720 150" role="img" aria-label="ORVANA" xmlns="http://www.w3.org/2000/svg"><text x="360" y="116" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="116" font-weight="700" letter-spacing="5" fill="#353B3C">ORVANA</text><path d="M174 25 L194 43" stroke="#E9E5DE" stroke-width="18" stroke-linecap="round"/><path d="M276 93 L323 134" stroke="#E9E5DE" stroke-width="21" stroke-linecap="round"/><path d="M278 94 L321 131" stroke="#C87651" stroke-width="7" stroke-linecap="round"/></svg></h1><p class="hero-tag">DESIGN <i></i> BUILD <i></i> CREATE</p><div class="nav-carousel" aria-label="Section navigation carousel"><div class="nav-wheel"><a class="nav-tile" href="#about">About</a><a class="nav-tile" href="#work">Work</a><a class="nav-tile" href="#services">Serve</a><a class="nav-tile" href="#process">Process</a><a class="nav-tile" href="#stories">Story</a><a class="nav-tile" href="#motion">Motion</a><a class="nav-tile" href="#contact">Contact</a></div></div><a class="hero-scroll" href="#about" aria-label="Scroll down">⌄</a></section>
-<section class="content" id="about"><div class="label">01 — ABOUT</div><div class="intro-grid"><h2 class="leads-headline">Leads Made Digital</h2><p class="copy">ORVANA is a digital creative practice focused on building clear, memorable experiences — from brand presence and web design to useful digital products.</p></div><div class="signature">Built with intention. Made to matter.</div></section>
-<section class="content" id="services"><div class="label">02 — WHAT WE DO</div><div class="cards"><article class="glass service"><span class="number">01</span><h3>Web Design</h3><p>Clean visual systems, expressive layouts, and responsive experiences.</p><div class="service-extra">Explore how we shape a site around your brand and visitor goals.</div><button class="service-more" type="button" aria-expanded="false">Explore service +</button><span class="arrow">↗</span></article><article class="glass service"><span class="number">02</span><h3>Web Development</h3><p>Purpose-built websites and interfaces designed to feel effortless.</p><div class="service-extra">See how we turn a design into a responsive website that works across devices.</div><button class="service-more" type="button" aria-expanded="false">Explore service +</button><span class="arrow">↗</span></article><article class="glass service"><span class="number">03</span><h3>Digital Identity</h3><p>Visual direction and brand details that make every touchpoint connected.</p><div class="service-extra">Build a connected identity with a consistent visual language and details.</div><button class="service-more" type="button" aria-expanded="false">Explore service +</button><span class="arrow">↗</span></article><article class="glass service"><span class="number">04</span><h3>Creative Content</h3><p>Visual storytelling, motion, and media that communicate clearly.</p><div class="service-extra">Create visual storytelling and media to help your message stand out.</div><button class="service-more" type="button" aria-expanded="false">Explore service +</button><span class="arrow">↗</span></article></div></section>
-<section class="content" id="work"><div class="label">03 — SELECTED WORK</div><div class="workhead"><h2>Real. <span>Useful.</span></h2><p>A growing collection of digital projects and experiments.</p></div><div class="projects">
+<section class="hero" id="home">
+<div class="hero-copy-block">
+<h1 data-en="Your Vision<br>Our Expertise" data-ar="رؤيتك<br>خبرتنا">Your Vision<br>Our Expertise</h1>
+<p class="hero-subtitle" data-en="Let’s Build Something Great" data-ar="لنصنع شيئًا مميزًا معًا">Let’s Build Something Great</p>
+<a class="hero-cta" href="#work"><span data-en="Explore Projects" data-ar="استكشف أعمالنا">Explore Projects</span><b aria-hidden="true">→</b></a>
+</div>
+</section>
+<section class="content" id="about"><div class="label" data-en="ABOUT" data-ar="من نحن">ABOUT</div><div class="intro-grid"><h2 class="leads-headline" data-en="Digital, made meaningful." data-ar="نحوّل أفكارك إلى واقع رقمي">Digital, made meaningful.</h2><p class="copy" data-en="We shape clear brands and digital experiences that help businesses move forward." data-ar="نصمم هويات وتجارب رقمية واضحة تساعد الأعمال على النمو والتطور.">We shape clear brands and digital experiences that help businesses move forward.</p></div></section>
+<section class="content" id="work"><div class="label" data-en="SELECTED WORK" data-ar="أعمال مختارة">SELECTED WORK</div><div class="workhead"><h2 data-en="Selected Work" data-ar="أعمالنا المختارة">Selected Work</h2><p data-en="A few digital experiences we’ve brought to life." data-ar="مجموعة من التجارب الرقمية التي نفذناها.">A few digital experiences we’ve brought to life.</p></div><div class="projects">
 <article class="glass project" data-href="https://orvana-clinic.pages.dev/" tabindex="0" role="link" aria-label="Open ORVANA Clinic">
 <div class="projecttop"><span>01 / HEALTHCARE</span><span>↗</span></div><div class="visual clinic site-preview"><iframe src="https://orvana-clinic.pages.dev/" title="ORVANA Clinic live site preview" loading="lazy" tabindex="-1"></iframe><div class="preview-caption">ORVANA Clinic · Live preview</div></div><div class="meta"><h3>ORVANA Clinic</h3><span>Website · Booking system</span></div><a class="project-detail project-open" href="https://orvana-clinic.pages.dev/" target="_blank" rel="noopener noreferrer">Open live site ↗</a></article>
 <article class="glass project" data-href="https://shrimp-house.pages.dev/" tabindex="0" role="link" aria-label="Open Shrimp House">
@@ -405,8 +504,7 @@ html[dir="rtl"] .orvana-wordmark{direction:ltr}
 <article class="glass project" data-href="https://orvana-fashion.pages.dev/" tabindex="0" role="link" aria-label="Open ORVANA Fashion">
 <div class="projecttop"><span>04 / E-COMMERCE</span><span>↗</span></div><div class="visual fashion site-preview"><iframe src="https://orvana-fashion.pages.dev/" title="ORVANA Fashion live site preview" loading="lazy" tabindex="-1"></iframe><div class="preview-caption">ORVANA Fashion · Live preview</div></div><div class="meta"><h3>ORVANA Fashion</h3><span>Multi-brand fashion marketplace · E-commerce</span></div><a class="project-detail project-open" href="https://orvana-fashion.pages.dev/" target="_blank" rel="noopener noreferrer">Open live site ↗</a></article>
 </div></section>
-<section class="content process" id="process"><div class="label">04 — HOW WE BUILD</div><h2>From thought<br>to <span>launch.</span></h2><div class="process-grid"><article class="glass process-step"><span>01</span><h3>Discover</h3><p>Understand the idea, audience, and goals before shaping the direction.</p></article><article class="glass process-step"><span>02</span><h3>Design</h3><p>Build a clear visual language and map the experience across screens.</p></article><article class="glass process-step"><span>03</span><h3>Develop</h3><p>Turn the design into a responsive, functional digital product.</p></article><article class="glass process-step"><span>04</span><h3>Launch</h3><p>Review, refine, and publish—ready for people to use.</p></article></div></section><section class="content stories" id="stories"><div class="label">05 — PROJECT STORIES</div><div class="workhead"><h2>Built for a<br><span>real purpose.</span></h2><p>Each project begins with a different need. Here is what we focused on.</p></div><div class="story-grid"><article class="glass story"><span>HEALTHCARE</span><h3>ORVANA Clinic</h3><p>A clinic-focused digital experience with a clearer route to specialist discovery and appointment requests.</p><div class="story-focus">FOCUS / BOOKING EXPERIENCE</div></article><article class="glass story"><span>HOSPITALITY</span><h3>Shrimp House</h3><p>A branded, mobile-friendly restaurant experience designed to bring menu browsing online.</p><div class="story-focus">FOCUS / MENU & BRAND</div></article><article class="glass story"><span>EDUCATION</span><h3>DOMA Academy</h3><p>Learning programs and practice-based education presented through a connected digital experience.</p><div class="story-focus">FOCUS / LEARNING PLATFORM</div></article><article class="glass story"><span>E-COMMERCE</span><h3>ORVANA Fashion</h3><p>A multi-brand fashion marketplace bringing brand storefronts, product discovery, and a modern shopping experience into one place.</p><div class="story-focus">FOCUS / MULTI-BRAND COMMERCE</div></article></div></section><section class="content" id="motion"><div class="label">06 — MOTION & MEDIA</div><div class="motion-intro"><h2>Ideas, in motion.</h2><p>Three moments — from the first idea to a digital experience.</p></div><div class="motion-grid"><article class="motion-card glass"><div class="motion-top"><span>01 / THE IDEA</span><span>01</span></div><video controls preload="metadata" playsinline poster="" aria-label="ORVANA creative idea video"><source src="assets/videos/orvana-01-idea.mp4" type="video/mp4">Your browser does not support video.</video><h3>Every project starts somewhere.</h3></article><article class="motion-card glass"><div class="motion-top"><span>02 / THE VISION</span><span>02</span></div><video controls preload="metadata" playsinline aria-label="ORVANA studio presentation video"><source src="assets/videos/orvana-02-studio.mp4" type="video/mp4">Your browser does not support video.</video><h3>Turning ideas into a vision.</h3></article><article class="motion-card glass"><div class="motion-top"><span>03 / THE EXPERIENCE</span><span>03</span></div><video controls preload="metadata" playsinline aria-label="ORVANA digital showcase video"><source src="assets/videos/orvana-03-showcase.mp4" type="video/mp4">Your browser does not support video.</video><h3>Made to be experienced.</h3></article></div><div class="motion-outro"><span>ORVANA®</span><p>IDEA · VISION · EXPERIENCE</p></div></section>
-<section class="content contact" id="contact"><div class="label">07 — GET IN TOUCH</div><h2>Have an idea?<br><span>Let's make it real.</span></h2><p>Open to new ideas, collaborations, and creative projects.</p><form class="contact-form glass" id="projectForm"><label>Your project type<select name="type" required><option value="">Choose a service</option><option>Website design</option><option>Web development</option><option>Digital identity</option><option>Creative content</option><option>Other / not sure</option></select></label><label>Tell us a little about it<textarea name="brief" rows="3" placeholder="What are you planning to build?" maxlength="500"></textarea></label><button type="submit" class="form-submit">Send project brief ↗</button><p class="form-note">Opens WhatsApp with your message ready to send.</p></form><div class="bottom"><span>ORVANA® DIGITAL STUDIO</span><span>DESIGN · CREATE · DEVELOP</span><a href="#home">BACK TO TOP ↑</a></div></section>
+<section class="content contact" id="contact"><div class="label" data-en="CONTACT" data-ar="تواصل معنا">CONTACT</div><h2 data-en="Have an idea?<br>Let’s make it real." data-ar="لديك فكرة؟<br>دعنا ننفذها معًا">Have an idea?<br>Let’s make it real.</h2><p data-en="Tell us what you’re imagining. We’d love to hear about it." data-ar="شاركنا فكرتك، يسعدنا نسمع منك.">Tell us what you’re imagining. We’d love to hear about it.</p><form class="contact-form glass" id="projectForm"><label>Your project type<select name="type" required><option value="">Choose a service</option><option>Website design</option><option>Web development</option><option>Digital identity</option><option>Creative content</option><option>Other / not sure</option></select></label><label>Tell us a little about it<textarea name="brief" rows="3" placeholder="What are you planning to build?" maxlength="500"></textarea></label><button type="submit" class="form-submit">Send project brief ↗</button><p class="form-note">Opens WhatsApp with your message ready to send.</p></form><div class="bottom"><span>ORVANA® DIGITAL STUDIO</span><a href="#home" data-en="BACK TO TOP ↑" data-ar="العودة للأعلى ↑">BACK TO TOP ↑</a></div></section>
 </main><footer class="simple-year"><span>© <span id="year"></span> ORVANA</span></footer>
 <script>document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}));/* progressive scroll reveals */const revs=document.querySelectorAll('.content');if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target)}}),{threshold:.07});revs.forEach(el=>{el.classList.add('reveal');obs.observe(el)})}else revs.forEach(el=>el.classList.add('is-visible'));
 /* WhatsApp inquiry prefilled only */document.querySelector('#projectForm')?.addEventListener('submit',ev=>{ev.preventDefault();const fd=new FormData(ev.currentTarget),type=fd.get('type'),brief=(fd.get('brief')||'').trim();const msg='Hello ORVANA, I would like to discuss a project.\\nProject type: '+type+'\\nBrief: '+(brief||'Not specified');window.open('https://wa.me/201095439588?text='+encodeURIComponent(msg),'_blank','noopener')});document.querySelectorAll('.service-more').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.service'),open=card.classList.toggle('is-open');btn.setAttribute('aria-expanded',String(open));btn.textContent=document.documentElement.lang==='ar'?(open?'إغلاق الخدمة −':'اكتشف الخدمة +'):(open?'Close service −':'Explore service +')}));if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}document.getElementById('year')&&(document.getElementById('year').textContent=new Date().getFullYear());
@@ -415,52 +513,21 @@ html[dir="rtl"] .orvana-wordmark{direction:ltr}
 </script>
 <script>
 (function(){
- const dictionary={
- "Home":"الرئيسية","About":"من نحن","Work":"أعمالنا","Services":"الخدمات","Process":"منهج العمل","Stories":"قصص المشاريع","Motion":"الفيديو","Contact":"تواصل معنا",
- "DESIGN":"تصميم","BUILD":"تطوير","CREATE":"إبداع","DESIGN · BUILD · CREATE":"تصميم · تطوير · إبداع",
- "01 — ABOUT":"01 — من نحن","Leads Made Digital":"نحوّل الأفكار إلى حضور رقمي","ORVANA is a digital creative practice focused on building clear, memorable experiences — from brand presence and web design to useful digital products.":"أورفانا مساحة إبداعية رقمية نصمم ونطوّر من خلالها تجارب واضحة ومميزة، من الهوية والمواقع إلى المنتجات الرقمية العملية.",
- "Built with intention. Made to matter.":"نصنع كل تفصيلة بهدف، وكل تجربة لتترك أثرًا.",
- "02 — WHAT WE DO":"02 — ماذا نقدم","Web Design":"تصميم المواقع","Clean visual systems, expressive layouts, and responsive experiences.":"تصميم بصري متناسق، وواجهات أنيقة، وتجارب تعمل بسلاسة على كل الشاشات.","Explore how we shape a site around your brand and visitor goals.":"نصمم موقعًا يعكس علامتك التجارية ويخدم أهداف جمهورك.","Explore service +":"اكتشف الخدمة +","Close service −":"إغلاق الخدمة −",
- "Web Development":"تطوير المواقع","Purpose-built websites and interfaces designed to feel effortless.":"مواقع وواجهات عملية مصممة لتكون سهلة وسريعة الاستخدام.","See how we turn a design into a responsive website that works across devices.":"نحوّل التصميم إلى موقع متجاوب يعمل على مختلف الأجهزة.",
- "Digital Identity":"الهوية الرقمية","Visual direction and brand details that make every touchpoint connected.":"اتجاه بصري وتفاصيل متكاملة تمنح علامتك حضورًا موحدًا.","Build a connected identity with a consistent visual language and details.":"نبني هوية متناسقة بلغة بصرية واضحة.",
- "Creative Content":"المحتوى الإبداعي","Visual storytelling, motion, and media that communicate clearly.":"سرد بصري وحركة ومحتوى يوصل رسالتك بوضوح.","Create visual storytelling and media to help your message stand out.":"نصنع محتوى بصريًا يساعد رسالتك على التميز.",
- "03 — SELECTED WORK":"03 — أعمال مختارة","Real.":"حقيقي.","Useful.":"ومؤثر.","A growing collection of digital projects and experiments.":"مجموعة من المشاريع الرقمية والتجارب التي نطوّرها باستمرار.",
- "HEALTHCARE":"الرعاية الصحية","HOSPITALITY":"المطاعم والضيافة","EDUCATION":"التعليم","E-COMMERCE":"التجارة الإلكترونية",
- "ORVANA Clinic · Live preview":"أورفانا كلينك · معاينة مباشرة","Shrimp House · Live preview":"شرمب هاوس · معاينة مباشرة","DOMA Academy · Live preview":"دوما أكاديمي · معاينة مباشرة","ORVANA Fashion · Live preview":"أورفانا فاشون · معاينة مباشرة",
- "Website · Booking system":"موقع إلكتروني · نظام حجز","Restaurant website":"موقع مطعم","Learning platform · Portfolio":"منصة تعليمية","Multi-brand fashion marketplace · E-commerce":"سوق أزياء متعدد العلامات · تجارة إلكترونية","Open live site ↗":"افتح الموقع مباشرة ↗",
- "04 — HOW WE BUILD":"04 — كيف نعمل","From thought":"من الفكرة","to":"إلى","launch.":"الإطلاق.","Discover":"نكتشف","Understand the idea, audience, and goals before shaping the direction.":"نفهم الفكرة والجمهور والأهداف قبل تحديد الاتجاه.","Design":"نصمم","Build a clear visual language and map the experience across screens.":"نضع لغة بصرية واضحة ونخطط للتجربة على مختلف الشاشات.","Develop":"نطوّر","Turn the design into a responsive, functional digital product.":"نحوّل التصميم إلى منتج رقمي عملي ومتجاوب.","Launch":"نطلق","Review, refine, and publish—ready for people to use.":"نراجع ونحسّن ثم ننشر المشروع ليصبح جاهزًا للاستخدام.",
- "05 — PROJECT STORIES":"05 — حكايات المشاريع","Built for a":"صُمم من أجل","real purpose.":"هدف حقيقي.","Each project begins with a different need. Here is what we focused on.":"كل مشروع يبدأ باحتياج مختلف. وهذه هي الفكرة الأساسية وراء كل تجربة.",
- "A clinic-focused digital experience with a clearer route to specialist discovery and appointment requests.":"تجربة رقمية للعيادات تسهّل استكشاف التخصصات وطلب المواعيد.","A branded, mobile-friendly restaurant experience designed to bring menu browsing online.":"تجربة مطعم متوافقة مع الهاتف تتيح تصفح القائمة بسهولة.","Learning programs and practice-based education presented through a connected digital experience.":"برامج تعليمية وتجارب تدريبية ضمن منصة رقمية متكاملة.","A multi-brand fashion marketplace bringing brand storefronts, product discovery, and a modern shopping experience into one place.":"منصة أزياء تجمع متاجر العلامات التجارية واكتشاف المنتجات وتجربة تسوق عصرية في مكان واحد.",
- "FOCUS / BOOKING EXPERIENCE":"التركيز / تجربة الحجز","FOCUS / MENU & BRAND":"التركيز / القائمة والهوية","FOCUS / LEARNING PLATFORM":"التركيز / منصة تعليمية","FOCUS / MULTI-BRAND COMMERCE":"التركيز / تجارة متعددة العلامات",
- "06 — MOTION & MEDIA":"06 — الحركة والمحتوى","Ideas, in motion.":"أفكار تتحول إلى حركة.","Three moments — from the first idea to a digital experience.":"ثلاث لحظات من الفكرة الأولى إلى التجربة الرقمية.","01 / THE IDEA":"01 / الفكرة","02 / THE VISION":"02 / الرؤية","03 / THE EXPERIENCE":"03 / التجربة","Every project starts somewhere.":"كل مشروع يبدأ بفكرة.","Turning ideas into a vision.":"نحوّل الأفكار إلى رؤية.","Made to be experienced.":"تجربة صُممت لتُعاش.","IDEA · VISION · EXPERIENCE":"فكرة · رؤية · تجربة",
- "07 — GET IN TOUCH":"07 — تواصل معنا","Have an idea?":"لديك فكرة؟","Let's make it real.":"دعنا نحوّلها إلى واقع.","Open to new ideas, collaborations, and creative projects.":"نرحب بالأفكار الجديدة والتعاون والمشاريع الإبداعية.",
- "Your project type":"نوع مشروعك","Choose a service":"اختر الخدمة","Website design":"تصميم موقع","Web development":"تطوير موقع","Digital identity":"هوية رقمية","Creative content":"محتوى إبداعي","Other / not sure":"أخرى / غير متأكد","Tell us a little about it":"احكِ لنا قليلًا عن المشروع","What are you planning to build?":"ما الذي تخطط لإنشائه؟","Send project brief ↗":"أرسل تفاصيل المشروع ↗","Opens WhatsApp with your message ready to send.":"سيفتح واتساب برسالتك جاهزة للإرسال.",
- "ORVANA® DIGITAL STUDIO":"أورفانا® للاستوديو الرقمي","DESIGN · CREATE · DEVELOP":"تصميم · إبداع · تطوير","BACK TO TOP ↑":"العودة للأعلى ↑","Open live project ↗":"افتح المشروع مباشرة ↗",
- "PROJECT SNAPSHOT":"ملخص المشروع","Clinic web experience — specialist discovery and appointment request flow.":"تجربة عيادات رقمية لاستكشاف التخصصات وطلب المواعيد.","Restaurant web experience — branded menu and restaurant discovery.":"تجربة مطعم رقمية وقائمة طعام تحمل الهوية.","Education platform — learning programs and practice-focused experience.":"منصة تعليمية للبرامج والتدريب العملي."
- };
- const html=document.documentElement,button=document.getElementById('languageToggle'),label=document.getElementById('languageLabel');
- let lang='en';
- const nodes=[];
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- while(walker.nextNode()){const n=walker.currentNode;if(n.nodeValue.trim())nodes.push(n)}
- const originals=new WeakMap();nodes.forEach(n=>originals.set(n,n.nodeValue));
- function apply(next){
-  lang=next;const ar=lang==='ar';
-  html.lang=ar?'ar':'en';html.dir=ar?'rtl':'ltr';
+ const root=document.documentElement, toggle=document.getElementById('languageToggle'), menu=document.getElementById('languageMenu'), label=document.getElementById('languageLabel');
+ function setLanguage(lang){
+  const ar=lang==='ar'; root.lang=ar?'ar':'en'; root.dir=ar?'rtl':'ltr'; label.textContent=ar?'عربي':'EN';
+  document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.innerHTML=ar?el.dataset.ar:el.dataset.en});
   document.title=ar?'أورفانا — الاستوديو الرقمي':'ORVANA — Digital Studio';
-  nodes.forEach(n=>{const raw=originals.get(n);if(raw===undefined)return;const lead=(raw.match(/^\s*/)||[''])[0],trail=(raw.match(/\s*$/)||[''])[0],key=raw.trim();n.nodeValue=lead+(ar?(dictionary[key]||key):key)+trail});
-  document.querySelectorAll('[placeholder]').forEach(el=>{if(!el.dataset.enPlaceholder)el.dataset.enPlaceholder=el.getAttribute('placeholder');el.setAttribute('placeholder',ar?({'What are you planning to build?':'ما الذي تخطط لإنشائه؟'}[el.dataset.enPlaceholder]||el.dataset.enPlaceholder):el.dataset.enPlaceholder)});
-  
-  document.querySelectorAll('iframe').forEach(el=>{if(!el.dataset.enTitle)el.dataset.enTitle=el.title;el.title=ar?(el.dataset.enTitle.replace(' live site preview',' معاينة الموقع المباشرة')):el.dataset.enTitle});
-  if(label)label.textContent=ar?'English':'العربية';
-  if(button){button.setAttribute('aria-pressed',String(ar));button.setAttribute('aria-label',ar?'Change language to English':'تغيير اللغة إلى العربية')}
   try{localStorage.setItem('orvana-portfolio-language',lang)}catch(e){}
+  menu.hidden=true;toggle.setAttribute('aria-expanded','false');
  }
- button?.addEventListener('click',()=>apply(lang==='en'?'ar':'en'));
- let saved='en';try{saved=localStorage.getItem('orvana-portfolio-language')||'en'}catch(e){}apply(saved==='ar'?'ar':'en');
- document.querySelectorAll('.project[data-href]').forEach(card=>{
-  card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;window.open(card.dataset.href,'_blank','noopener,noreferrer')});
-  card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();window.open(card.dataset.href,'_blank','noopener,noreferrer')}});
- });
+ toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});
+ menu.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)));
+ document.addEventListener('click',e=>{if(!e.target.closest('.language-wrap')){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}});
+ let saved='en';try{saved=localStorage.getItem('orvana-portfolio-language')||'en'}catch(e){}setLanguage(saved);
+ document.getElementById('year').textContent=new Date().getFullYear();
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}));
+ document.querySelector('#projectForm')?.addEventListener('submit',ev=>{ev.preventDefault();const fd=new FormData(ev.currentTarget),type=fd.get('type'),brief=(fd.get('brief')||'').trim();const msg='Hello ORVANA, I would like to discuss a project.\\nProject type: '+type+'\\nBrief: '+(brief||'Not specified');window.open('https://wa.me/201095439588?text='+encodeURIComponent(msg),'_blank','noopener')});
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
 </script></body></html>
