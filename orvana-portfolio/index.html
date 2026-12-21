@@ -45,8 +45,10 @@ img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .bar{position:fixed;inset:0 0 auto 0;z-index:50;height:76px;padding-inline:var(--gutter);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;background:linear-gradient(180deg,rgba(13,10,8,.7),rgba(13,10,8,0));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .bar.is-scrolled{background:rgba(13,10,8,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
-.orvana-wordmark{justify-self:start;display:inline-flex;align-items:center;direction:ltr;font:500 24px/1 var(--font-display);font-family:'Playfair Display',Georgia,serif;letter-spacing:.17em;color:var(--paper);white-space:nowrap}
-.wordmark-o{display:inline-grid;place-items:center;width:.95em;height:.95em;margin-right:.1em;border:1.5px solid var(--accent);border-radius:50%;color:var(--accent);font-size:.9em;letter-spacing:0;transform:rotate(-8deg)}
+.orvana-wordmark{justify-self:start;display:inline-flex;align-items:center;gap:13px;direction:ltr;color:var(--paper);white-space:nowrap}
+.wordmark-mark{display:block;width:39px;height:34px;flex:0 0 auto;filter:drop-shadow(0 2px 8px rgba(232,117,18,.2))}
+.wordmark-name{position:relative;display:inline-block;padding:0 1px 7px;font:400 22px/1 'Lato',Arial,sans-serif;letter-spacing:.19em;background:linear-gradient(180deg,#f2d6b5 0%,#c69a70 52%,#9f704d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px rgba(198,154,112,.08)}
+.wordmark-name::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(202,146,94,.72) 38%,#f6c18a 52%,rgba(202,146,94,.72) 66%,transparent);box-shadow:0 0 8px rgba(236,143,58,.4)}
 .top-nav{justify-self:center;display:flex;gap:clamp(24px,3.4vw,46px)}
 .top-nav a{padding:8px 0;border-bottom:1px solid transparent;font:500 14px/1 var(--font-body);letter-spacing:.04em;color:rgba(244,238,229,.82);transition:color .2s,border-color .2s}
 .top-nav a:hover{color:var(--paper);border-bottom-color:var(--accent)}
@@ -132,7 +134,7 @@ html[dir="rtl"] footer.simple-year{letter-spacing:0}
 }
 @media(max-width:700px){
   .bar{height:auto;grid-template-columns:1fr auto;grid-template-rows:58px 40px;gap:0 12px;padding-inline:5vw;background:rgba(13,10,8,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
-  .orvana-wordmark{font-size:22px}
+  .orvana-wordmark{gap:10px}.wordmark-mark{width:34px;height:30px}.wordmark-name{font-size:19px;letter-spacing:.16em}
   .top-nav{grid-column:1/-1;grid-row:2;justify-self:start;gap:30px}
   .language-wrap{grid-column:2;grid-row:1}
   .lang-switch{height:38px;padding:0 12px}
@@ -170,7 +172,14 @@ html[dir="rtl"] footer.simple-year{letter-spacing:0}
 </head>
 <body><div class="smoke" aria-hidden="true"></div>
 <header class="bar" id="siteHeader">
-<a class="brand orvana-wordmark" href="#home" aria-label="ORVANA home"><span class="wordmark-o">O</span><span>RVANA</span></a>
+<a class="brand orvana-wordmark" href="#home" aria-label="ORVANA home">
+<svg class="wordmark-mark" viewBox="0 0 100 84" role="img" aria-label="ORVANA emblem">
+  <defs><linearGradient id="orvanaMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a24"/><stop offset=".55" stop-color="#e87512"/><stop offset="1" stop-color="#b94b0c"/></linearGradient></defs>
+  <path d="M5 78 43 10 55 10 68 33 56 49 47 33 24 78Z" fill="url(#orvanaMarkGradient)"/>
+  <path d="M53 10 96 78H58L47 60H68L54 37 64 21Z" fill="url(#orvanaMarkGradient)"/>
+  <path d="M29 68H49L56 78H22Z" fill="#d95e0d"/>
+</svg>
+<span class="wordmark-name">ORVANA</span></a>
 <nav class="top-nav" aria-label="Main navigation">
 <a href="#work" data-en="Work" data-ar="أعمالنا">Work</a>
 <a href="#about" data-en="About" data-ar="من نحن">About</a>
