@@ -89,17 +89,17 @@ html[dir="rtl"] .leads-headline{max-width:16ch}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,64px) clamp(24px,3vw,40px)}
 .project{display:flex;flex-direction:column;min-width:0;cursor:pointer}
 .project:focus-visible{outline-offset:8px}
-.project .visual{order:1;position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#1f1913}
+.project .visual{order:1;position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#1f1913}
 .project .visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .project:hover .visual img{transform:scale(1.04)}
 .image-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,8,0) 55%,rgba(13,10,8,.32));pointer-events:none}
-.projecttop{order:2;margin:22px 0 10px;font:700 11px/1 var(--font-body);letter-spacing:var(--track);color:var(--accent)}
+.projecttop{order:2;margin:14px 0 8px;font:700 11px/1 var(--font-body);letter-spacing:var(--track);color:var(--accent)}
 .projecttop span:last-child{display:none}
 .project .meta{order:3;display:flex;flex-direction:column;gap:8px}
-.project .meta h3{margin:0;font:400 clamp(24px,2.4vw,30px)/1.15 var(--font-display);color:var(--paper)}
+.project .meta h3{margin:0;font:400 clamp(17px,2vw,24px)/1.2 var(--font-display);color:var(--paper)}
 html[dir="rtl"] .project .meta h3{font-weight:700}
-.project .meta span{font-size:15px;line-height:1.5;color:var(--muted)}
-.project-detail{order:4;align-self:flex-start;margin-top:20px;padding-bottom:5px;border-bottom:1px solid var(--accent);font:700 13px/1 var(--font-body);color:var(--paper);transition:color .2s}
+.project .meta span{font-size:12px;line-height:1.5;color:var(--muted)}
+.project-detail{order:4;align-self:flex-start;margin-top:12px;padding-bottom:5px;border-bottom:1px solid var(--accent);font:700 13px/1 var(--font-body);color:var(--paper);transition:color .2s}
 .project-detail:hover,.project:hover .project-detail{color:var(--accent)}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:clamp(32px,7vw,110px);align-items:start}
 .contact>.label{grid-column:1/-1}
@@ -144,7 +144,7 @@ html[dir="rtl"] footer.simple-year{letter-spacing:0}
   section.content{padding:68px 5vw}
   .label{margin-bottom:30px}
   .workhead{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:40px}
-  .projects{grid-template-columns:1fr;gap:48px}
+  .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
   .copy,.contact>p{font-size:16px}
   .bottom{flex-direction:column;gap:14px}
 }
@@ -210,7 +210,7 @@ html[dir="rtl"] footer.simple-year{letter-spacing:0}
 (function(){
   const root=document.documentElement;
   const $=(selector,context=document)=>context.querySelector(selector);
-  const $=(selector,context=document)=>[...context.querySelectorAll(selector)];
+  const all=(selector,context=document)=>Array.from(context.querySelectorAll(selector));
   const toggle=$('#languageToggle'),menu=$('#languageMenu'),label=$('#languageLabel');
   const header=$('#siteHeader'),form=$('#projectForm'),brief=$('textarea[name="brief"]');
 
@@ -218,7 +218,7 @@ html[dir="rtl"] footer.simple-year{letter-spacing:0}
     if(el && translations[index]!=null){el.dataset.en=el.innerHTML;el.dataset.ar=translations[index];}
   });
 
-  $('.contact-form label').forEach(item=>{
+  all('.contact-form label').forEach(item=>{
     const first=item.firstChild;
     if(first && first.nodeType===3){
       const span=document.createElement('span');
@@ -227,16 +227,16 @@ html[dir="rtl"] footer.simple-year{letter-spacing:0}
     }
   });
 
-  addAr($('.projecttop span:first-child'),[
+  addAr(all('.projecttop span:first-child'),[
     '01 / الرعاية الصحية','02 / الضيافة','03 / التعليم','04 / التجارة الإلكترونية'
   ]);
-  addAr($('.project .meta span'),[
+  addAr(all('.project .meta span'),[
     'موقع إلكتروني · نظام حجز','موقع مطعم','منصة تعليمية · معرض أعمال',
     'سوق أزياء متعدد البراندات · تجارة إلكترونية'
   ]);
-  addAr($('.project-open'),Array(4).fill('افتح الموقع ↗'));
-  addAr($('.contact-form label > span'),['نوع مشروعك','احكِ لنا قليلًا عنه']);
-  addAr($('.contact-form option'),[
+  addAr(all('.project-open'),Array(4).fill('افتح الموقع ↗'));
+  addAr(all('.contact-form label > span'),['نوع مشروعك','احكِ لنا قليلًا عنه']);
+  addAr(all('.contact-form option'),[
     'اختر الخدمة','تصميم مواقع','تطوير مواقع','هوية رقمية','محتوى إبداعي','أخرى / لست متأكدًا'
   ]);
   addAr([$('.form-submit')],['أرسل تفاصيل مشروعك ↗']);
@@ -246,44 +246,49 @@ html[dir="rtl"] footer.simple-year{letter-spacing:0}
     const ar=lang==='ar';
     root.lang=ar?'ar':'en';
     root.dir=ar?'rtl':'ltr';
-    label.textContent=ar?'عربي':'EN';
-    $('[data-en][data-ar]').forEach(el=>{
+    if(label) label.textContent=ar?'عربي':'EN';
+    all('[data-en][data-ar]').forEach(el=>{
       el.innerHTML=ar?el.dataset.ar:el.dataset.en;
     });
     if(brief) brief.placeholder=ar?'ما الذي تخطط لبنائه؟':'What are you planning to build?';
     document.title=ar?'أورفانا — الاستوديو الرقمي':'ORVANA — Digital Studio';
     try{localStorage.setItem('orvana-portfolio-language',lang)}catch(error){}
-    menu.hidden=true;
-    toggle.setAttribute('aria-expanded','false');
+    if(menu) menu.hidden=true;
+    if(toggle) toggle.setAttribute('aria-expanded','false');
   }
 
-  toggle.addEventListener('click',()=>{
-    menu.hidden=!menu.hidden;
-    toggle.setAttribute('aria-expanded',String(!menu.hidden));
-  });
-  $('[data-lang]',menu).forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
-  document.addEventListener('click',event=>{
-    if(!event.target.closest('.language-wrap')){
-      menu.hidden=true;
-      toggle.setAttribute('aria-expanded','false');
-    }
-  });
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'){
-      menu.hidden=true;
-      toggle.setAttribute('aria-expanded','false');
-    }
-  });
+  if(toggle && menu){
+    toggle.addEventListener('click',event=>{
+      event.stopPropagation();
+      menu.hidden=!menu.hidden;
+      toggle.setAttribute('aria-expanded',String(!menu.hidden));
+    });
+    all('[data-lang]',menu).forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
+    document.addEventListener('click',event=>{
+      if(!event.target.closest('.language-wrap')){
+        menu.hidden=true;
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){
+        menu.hidden=true;
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
 
   let saved='en';
   try{saved=localStorage.getItem('orvana-portfolio-language')||'en'}catch(error){}
   setLanguage(saved);
 
-  const onScroll=()=>header.classList.toggle('is-scrolled',window.scrollY>40);
-  addEventListener('scroll',onScroll,{passive:true});
-  onScroll();
+  if(header){
+    const onScroll=()=>header.classList.toggle('is-scrolled',window.scrollY>40);
+    addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+  }
 
-  $('.project[data-href]').forEach(card=>{
+  all('.project[data-href]').forEach(card=>{
     const go=()=>window.open(card.dataset.href,'_blank','noopener');
     card.addEventListener('click',event=>{
       if(!event.target.closest('a')) go();
