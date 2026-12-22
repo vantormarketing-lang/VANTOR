@@ -212,6 +212,11 @@ html[dir="rtl"] footer.simple-year{letter-spacing:0}
 <div class="projecttop"><span>03 / EDUCATION</span><span>↗</span></div><div class="visual academy project-image"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=85" alt="Students in a modern learning environment" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=85'"><div class="image-shade" aria-hidden="true"></div></div><div class="meta"><h3>DOMA Academy</h3><span>Learning platform · Portfolio</span></div><a class="project-detail project-open" href="https://doma-academy.pages.dev/" target="_blank" rel="noopener noreferrer">Open live site ↗</a></article>
 <article class="glass project" data-href="https://orvana-fashion.pages.dev/" tabindex="0" role="link" aria-label="Open ORVANA Fashion">
 <div class="projecttop"><span>04 / E-COMMERCE</span><span>↗</span></div><div class="visual fashion project-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=88" alt="Contemporary fashion shopping and styling" loading="lazy" decoding="async"><div class="image-shade" aria-hidden="true"></div></div><div class="meta"><h3>ORVANA Fashion</h3><span>Multi-brand fashion marketplace · E-commerce</span></div><a class="project-detail project-open" href="https://orvana-fashion.pages.dev/" target="_blank" rel="noopener noreferrer">Open live site ↗</a></article>
+
+<article class="glass project" data-href="https://orvana-team.pages.dev/" tabindex="0" role="link" aria-label="Open ORVANA Team">
+<div class="projecttop"><span>05 / TEAM OPERATIONS</span><span>↗</span></div><div class="visual team project-image"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=88" alt="Team collaborating around a table in a modern workspace" loading="lazy" decoding="async"><div class="image-shade" aria-hidden="true"></div></div><div class="meta"><h3>ORVANA Team</h3><span>Team attendance · QR identity · Work management</span></div><a class="project-detail project-open" href="https://orvana-team.pages.dev/" target="_blank" rel="noopener noreferrer">Open live site ↗</a></article>
+<article class="glass project" data-href="https://orvana--ai.pages.dev/" tabindex="0" role="link" aria-label="Open ORVANA AI">
+<div class="projecttop"><span>06 / AI &amp; AUTOMATION</span><span>↗</span></div><div class="visual ai project-image"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=88" alt="Abstract artificial intelligence neural network visualization" loading="lazy" decoding="async"><div class="image-shade" aria-hidden="true"></div></div><div class="meta"><h3>ORVANA AI</h3><span>AI team assistant · Company knowledge workspace</span></div><a class="project-detail project-open" href="https://orvana--ai.pages.dev/" target="_blank" rel="noopener noreferrer">Open live site ↗</a></article>
 </div></section>
 <section class="content contact" id="contact"><div class="label" data-en="CONTACT" data-ar="تواصل معنا">CONTACT</div><h2 data-en="Have an idea?<br>Let’s make it real." data-ar="لديك فكرة؟<br>دعنا ننفذها معًا">Have an idea?<br>Let’s make it real.</h2><p data-en="Tell us what you’re imagining. We’d love to hear about it." data-ar="شاركنا فكرتك، يسعدنا نسمع منك.">Tell us what you’re imagining. We’d love to hear about it.</p><form class="contact-form glass" id="projectForm"><label>Your project type<select name="type" required><option value="">Choose a service</option><option>Website design</option><option>Web development</option><option>Digital identity</option><option>Creative content</option><option>Other / not sure</option></select></label><label>Tell us a little about it<textarea name="brief" rows="3" placeholder="What are you planning to build?" maxlength="500"></textarea></label><button type="submit" class="form-submit">Send project brief ↗</button><p class="form-note">Opens WhatsApp with your message ready to send.</p></form><div class="bottom"><span>ORVANA® DIGITAL STUDIO</span><a href="#home" data-en="BACK TO TOP ↑" data-ar="العودة للأعلى ↑">BACK TO TOP ↑</a></div></section>
 </main><footer class="simple-year"><span>© <span id="year"></span> ORVANA</span></footer>
@@ -237,13 +242,14 @@ html[dir="rtl"] footer.simple-year{letter-spacing:0}
   });
 
   addAr(all('.projecttop span:first-child'),[
-    '01 / الرعاية الصحية','02 / الضيافة','03 / التعليم','04 / التجارة الإلكترونية'
+    '01 / الرعاية الصحية','02 / الضيافة','03 / التعليم','04 / التجارة الإلكترونية','05 / إدارة الفريق','06 / الذكاء الاصطناعي'
   ]);
   addAr(all('.project .meta span'),[
     'موقع إلكتروني · نظام حجز','موقع مطعم','منصة تعليمية · معرض أعمال',
-    'سوق أزياء متعدد البراندات · تجارة إلكترونية'
+    'سوق أزياء متعدد البراندات · تجارة إلكترونية','حضور وانصراف الفريق · هوية QR · إدارة العمل',
+    'مساعد ذكي للفريق · قاعدة معرفة الشركة'
   ]);
-  addAr(all('.project-open'),Array(4).fill('افتح الموقع ↗'));
+  addAr(all('.project-open'),Array(6).fill('افتح الموقع ↗'));
   addAr(all('.contact-form label > span'),['نوع مشروعك','احكِ لنا قليلًا عنه']);
   addAr(all('.contact-form option'),[
     'اختر الخدمة','تصميم مواقع','تطوير مواقع','هوية رقمية','محتوى إبداعي','أخرى / لست متأكدًا'
